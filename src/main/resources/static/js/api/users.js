@@ -26,3 +26,20 @@ export async function fetchCurrentUser() {
         }
     }
 }
+
+export async function updateUserProfile(firstName, lastName) {
+    const response = await fetch('/users/profile', {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({firstName, lastName})
+    });
+
+    if (!response.ok) {
+        throw new Error(`Failed to update profile: ${response.status}`);
+    }
+
+    return await response.json()
+}

@@ -280,7 +280,7 @@ function setUpSidebarToggle() {
     }
 }
 
-function renderUserTile(user) {
+export function renderUserTile(user) {
     if (!user) return;
 
     const name = document.getElementById('user-name');

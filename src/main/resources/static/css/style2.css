@@ -1107,7 +1107,7 @@ dialog.modal-dialog:focus-visible {
 
 #dashboard-container, #notes-container, #courses-container, 
 #create-note-container, #note-detail-container, #course-detail-container, #saved-notes-container, 
-#public-note-container, #saved-notes-empty-state {
+#public-note-container, #saved-notes-empty-state, #settings-container{
     padding: 48px 40px;
     max-width: 900px;
     width: 100%;
@@ -4293,7 +4293,6 @@ dialog.modal-dialog:focus-visible {
     margin-top: 20px;
     gap: 8px;
   }
-  
 
   .empty-state-div {
     padding: 48px 40px;
@@ -4301,3 +4300,85 @@ dialog.modal-dialog:focus-visible {
     width: 100%;
     margin: 0 auto;
   }
+
+  .settings-header {
+    font-family: inherit;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 30px;
+    margin-bottom: 20px;
+  }
+
+  .settings-message {
+    font-family: inherit;
+    color: var(--muted-foreground);
+    font-size: .875rem;
+    margin-top: 8px;
+  }
+
+
+  .settings-container h2 {
+    font-size: .875rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .profile-form label {
+    display: block;
+    font-family: inherit;
+    font-size: .75rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+  }
+
+  .profile-form input {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    transition: border-color 0.15s ease;
+    outline: none;
+  }
+
+  .profile-form input:focus {
+    border-color: var(--primary);
+  }
+
+  .name-container {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .email input {
+    width: 100%;
+  }
+
+  .email input:disabled {
+    cursor: not-allowed;
+  }
+
+  .name-container {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 440px;
+  }
+
+  .profile-form button {
+    width: fit-content;
+  }
+

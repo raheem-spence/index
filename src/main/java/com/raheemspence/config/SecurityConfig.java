@@ -140,7 +140,8 @@ public class SecurityConfig {
                                 "/create-note.html",
                                 "/note-detail.html",
                                 "/course-detail.html",
-                                "/saved-notes.html"
+                                "/saved-notes.html",
+                                "/settings.html"
                         ).authenticated()
 
                         // any other request

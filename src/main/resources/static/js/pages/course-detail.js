@@ -16,6 +16,18 @@ const leavingCourseEl = document.getElementById('course-leaving');
 const cancelLeaveBtnEl = document.getElementById('cancel-leave-btn');
 const confirmLeaveBtnEl = document.getElementById('confirm-leave-btn');
 
+const notesSection = document.getElementById('notes-section-header');
+
+// empty state DOM elements
+const emptyStateContainer = document.getElementById('notes-empty-state');
+
+const emptyStateSubHeading = document.getElementById('empty-state-subheading');
+const emptyStateMessage = document.getElementById('empty-state-message');
+const emptyStateLink = document.getElementById('empty-state-link');
+const emptyStateLinkText = document.getElementById('link-text');
+const plusIcon = document.getElementById('plus-icon');
+
+
 const COPY_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
                         <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
@@ -201,13 +213,21 @@ function renderNotesList(notesToRender) {
     updateNotesCount(notesToRender.length);
 
     if (notesToRender.length === 0) {
-        renderEmptyFilteredNotes();
-        return;
-    }
+       notesSection.classList.add('hidden');
+       noteList.classList.add('hidden');
 
-    for (const note of notesToRender) {
-        const noteElement = addNote(note);
-        noteList.append(noteElement);
+       emptyStateContainer.classList.remove('hidden');
+       emptyStateLink.href = `/create-note.html?courseId=${courseData.id}`;
+    } else {
+        notesSection.classList.remove('hidden');
+        noteList.classList.remove('hidden');
+
+        emptyStateContainer.classList.add('hidden');
+
+        for (const note of notesToRender) {
+            const noteElement = addNote(note);
+            noteList.append(noteElement);
+        }
     }
 }
 
@@ -216,7 +236,7 @@ function addNote(newNoteData) {
     noteLi.classList.add('note-list-element');
 
     const noteATag = document.createElement('a');
-    noteATag.href = `/note-detail.html?id=${newNoteData.id}`;
+    noteATag.href = `/note-detail.html?id=${newNoteData.id}&from=course&courseId=${newNoteData.courseId}`;
 
     const noteTitle = document.createElement('span');
     const noteOwnerClsDiv = document.createElement('div');

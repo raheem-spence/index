@@ -6,6 +6,13 @@ const baseCourseUrl = '/course-detail.html';
 
 const coursesGrid = document.getElementById('courses-grid');
 const coursesCount = document.getElementById('courses-count');
+const emptyStateContainer = document.getElementById('courses-empty-state');
+const coursesContainer = document.getElementById('courses-container');
+
+// empty state buttons
+const emptyCreateBtn = document.getElementById('create-course-btn');
+const emptyJoinBtn = document.getElementById('join-course-btn');
+
 let allCourses = [];
 
 function initializeCoursesPage() {
@@ -37,23 +44,42 @@ function initializeCoursesPage() {
     })
 
 
+    const headerJoinBtn = document.getElementById('join-btn');
+    const headerCreateBtn = document.getElementById('create-cls-btn');
 
-
-
-    const joinBtn = document.getElementById('join-btn');
-    const createCourseBtn = document.getElementById('create-cls-btn');
-
-    joinBtn.addEventListener('click', () => {
+    headerJoinBtn.addEventListener('click', () => {
         const modal = renderJoinCourseModal( async () => {
             await loadCourses();
         })
         document.body.append(modal);
         modal.showModal();
-    })
+    });
 
-    createCourseBtn.addEventListener('click', () => {
+    headerCreateBtn.addEventListener('click', () => {
         const modal = renderCreateCourseModal( async () => {
             await loadCourses();
+        })
+        document.body.append(modal);
+        modal.showModal();
+    });
+
+    // empty state buttons
+    if (!emptyCreateBtn || !emptyJoinBtn) return;
+
+    emptyJoinBtn.addEventListener('click', () => {
+        const modal = renderJoinCourseModal( async () => {
+            await loadCourses();
+            
+          
+        })
+        document.body.append(modal);
+        modal.showModal();
+    })
+
+    emptyCreateBtn.addEventListener('click', () => {
+        const modal = renderCreateCourseModal( async () => {
+           await loadCourses();
+          
         })
         document.body.append(modal);
         modal.showModal();
@@ -65,12 +91,14 @@ function initializeCoursesPage() {
 
 async function loadCourses() {
     const response = await fetchCourses();
-
+  
     if (!response || !response.success || !response.data || response.data.length === 0) {
         allCourses = [];
         renderEmptyState();
     } else {
         allCourses = response.data;
+        coursesContainer.classList.remove('hidden');
+        emptyStateContainer.classList.add('hidden');
         renderCourses(allCourses);
     }
 }
@@ -208,3 +236,8 @@ function renderNoSearchQuery(query) {
 }
 
 initializeCoursesPage();
+
+function renderEmptyState() {
+    coursesContainer.classList.add('hidden');
+    emptyStateContainer.classList.remove('hidden');
+}

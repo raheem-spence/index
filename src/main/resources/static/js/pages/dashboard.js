@@ -7,12 +7,11 @@ import { loadCurrentUser, renderJoinCourseModal, renderCreateCourseModal, initia
 const baseCourseUrl = '/course-detail.html';
 
 // ---------- DOM Elements ---------- 
-const dashboardHeader = document.getElementById('dashboard-header');
+const dashboardContainer = document.getElementById('dashboard-container');
 const dashboardTitle = document.getElementById('dashboard-title');
 const dashboardMessage = document.getElementById('dashboard-msg');
 const createClsBtn = document.getElementById('create-cls-btn');
 const joinBtn = document.getElementById('join-btn');
-const dashboardContent = document.getElementById('dashboard-content');
 const BOOKMARK = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" 
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" 
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -20,21 +19,29 @@ const BOOKMARK = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                 </path>
                 </svg>`;
 
+const allNotesLink = document.getElementById('all-notes-link');
+const coursesGrid = document.getElementById('courses-grid');
+
+const notesSection = document.getElementById('notes-section');
+const notesList = document.getElementById('notes-list');
+
+const emptyJoinBtn = document.getElementById('empty-join-btn');
+const emptyCreateBtn = document.getElementById('empty-create-btn');
+
+const emptyDashboardState = document.getElementById('dashboard-empty-state');
+const emptyNotesState = document.getElementById('notes-empty-state');
+
+const emptyDashboardTitle = document.getElementById('empty-dashboard-title');
+
 let recentNotes = null;
 let dashboardCourses = null;
+
 
 async function initializeDashboard() {
 
     if (createClsBtn) {
         createClsBtn.addEventListener('click', () => {
-            const modal = renderCreateCourseModal( async () => {
-                const response = await fetchDashboardCourses();
-
-                if (response.success) {
-                    dashboardCourses = response.data;
-                    renderDashboard();
-                }
-            });
+            const modal = renderCreateCourseModal(refreshDashboard);
             document.body.append(modal);
             modal.showModal();
             document.body.style.overflow = 'hidden';
@@ -43,89 +50,65 @@ async function initializeDashboard() {
 
     if (joinBtn) {
         joinBtn.addEventListener('click', () => {
-            const modal = renderJoinCourseModal( async () => {
-                const response = await fetchDashboardCourses();
-
-                if (response.success) {
-                    dashboardCourses = response.data;
-                    renderDashboard();
-                }
-            });
+            const modal = renderJoinCourseModal(refreshDashboard);
             document.body.append(modal);
             modal.showModal();
             document.body.style.overflow = 'hidden';
         });
     }
+
+    // empty state buttons
+    if (emptyCreateBtn) {
+        emptyCreateBtn.addEventListener('click', () => {
+            const modal = renderCreateCourseModal(refreshDashboard);
+            document.body.append(modal);
+            modal.showModal();
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    if (emptyJoinBtn) {
+        emptyJoinBtn.addEventListener('click', () => {
+            const modal = renderJoinCourseModal(refreshDashboard);
+            document.body.append(modal);
+            modal.showModal();
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+
     // Show user info
     const user = await loadCurrentUser();
-    dashboardMessages(user, dashboardTitle, dashboardMessage);
+    dashboardMessages(user, dashboardTitle, emptyDashboardTitle, dashboardMessage);
 
-    const recentNotesResult = await loadDashboardNotes();
-    if (!recentNotesResult.success) {
-        return;
-    }
-    recentNotes = recentNotesResult.data;
-
-    const dashboardCoursesResult = await fetchDashboardCourses();
-    if (!dashboardCoursesResult.success) {
-        return;
-    }
-    dashboardCourses = dashboardCoursesResult.data;
-
-    renderDashboard();
+    await refreshDashboard();
 }
 
 function renderDashboard() {
-    dashboardHeader.classList.remove('hidden');
 
-    dashboardContent.replaceChildren();
+    const hasCourses = Boolean(dashboardCourses && dashboardCourses.length > 0);
+    const hasNotes = Boolean(recentNotes && recentNotes.length > 0);
 
-    // courses section
-    const coursesSection = document.createElement('section');
-    const coursesHeader = document.createElement('div');
-    const coursesHeading = document.createElement('h2');
-    const allCoursesBtn = document.createElement('button');
-    const coursesGrid = document.createElement('div');
+    if (!hasCourses) {
+        emptyDashboardState.classList.remove('hidden');
+        dashboardContainer.classList.add('hidden');
+    } else {
+        dashboardContainer.classList.remove('hidden');
+        emptyDashboardState.classList.add('hidden');
+        renderDashboardCourses(coursesGrid, dashboardCourses);
 
-    coursesHeading.textContent = "My courses";
-    allCoursesBtn.textContent = "View all";
-
-    coursesHeader.classList.add('courses-header');
-    coursesHeading.classList.add('courses-heading');
-    allCoursesBtn.classList.add('all-courses-btn');
-    coursesGrid.classList.add('courses-grid');
-
-    allCoursesBtn.addEventListener('click', () => {
-        window.location.href = '/courses.html';
-    })
-
-    coursesHeader.append(coursesHeading, allCoursesBtn);
-    coursesSection.append(coursesHeader, coursesGrid);
-
-    // notes section
-    const notesSection = document.createElement('section');
-    const recentNotesHeader = document.createElement('div');
-    const recentNotesHeading = document.createElement('h2');
-    const allNotesBtn = document.createElement('button');
-
-    recentNotesHeading.textContent = "Recent Notes"
-    allNotesBtn.textContent = "View all";
-
-    recentNotesHeader.classList.add('courses-header');
-    recentNotesHeading.classList.add('courses-heading');
-    allNotesBtn.classList.add('all-courses-btn');
-
-    allNotesBtn.addEventListener('click', () => {
-        window.location.href = '/notes.html';
-    });
-   
-    recentNotesHeader.append(recentNotesHeading, allNotesBtn);
-    notesSection.append(recentNotesHeader);
-
-    dashboardContent.append(coursesSection, notesSection);
-
-    renderDashboardCourses(coursesGrid, dashboardCourses);
-    renderDashboardNotes(notesSection);
+        if (hasNotes) {
+            emptyNotesState.classList.add('hidden');
+            notesList.classList.remove('hidden');
+            allNotesLink.classList.remove('hidden');
+            renderDashboardNotes(notesSection);
+        } else {
+            emptyNotesState.classList.remove('hidden');
+            allNotesLink.classList.add('hidden');
+            notesList.classList.add('hidden');
+        }
+        
+    }
 }
 
 
@@ -245,7 +228,7 @@ function renderDashboardCourses(coursesGrid, dashboardCourses) {
 
 function renderDashboardNotes(notesSection) {
 
-    const noteList = document.createElement('ul');
+    notesList.replaceChildren();
 
     for (const note of recentNotes) {
         const noteItem = document.createElement('li');
@@ -298,7 +281,7 @@ function renderDashboardNotes(notesSection) {
         noteOwnerClsDiv.classList.add('note-owner-cls-div');
         noteCls.classList.add('note-course-name');
         noteCourseDiv.classList.add('note-course-div');
-        noteList.classList.add('note-list');
+        notesList.classList.add('note-list');
 
         noteTitle.textContent = note.title;
         noteOwner.textContent = note.ownerFirstName + " " +  note.ownerLastName;
@@ -308,14 +291,12 @@ function renderDashboardNotes(notesSection) {
         noteOwnerClsDiv.append(noteTitle, noteCourseDiv);
         noteATag.append(noteOwnerClsDiv, noteTime);
         noteItem.append(noteATag, saveNoteBtn);
-        noteList.append(noteItem);
+        notesList.append(noteItem);
     }
-    
-    notesSection.append(noteList);
 }
 
 
-function dashboardMessages(user, dashboardTitle, dashboardMessage) {
+function dashboardMessages(user, dashboardTitle, emptyDashboardTitle = null, dashboardMessage) {
     const now = new Date();
     const hour = now.getHours();
 
@@ -334,6 +315,31 @@ function dashboardMessages(user, dashboardTitle, dashboardMessage) {
         dashboardMessage.textContent = "Quiet hours. Here's what's new across your courses.";
     }
 
+    if (emptyDashboardTitle) {
+        if (5 <= hour  && hour < 12) {
+            emptyDashboardTitle.textContent = `Good morning${name}`;
+        } else if (12 <= hour &&  hour < 17) {
+            emptyDashboardTitle.textContent = `Good afternoon${name}`;
+        } else if (17 <= hour && hour < 23) {
+            emptyDashboardTitle.textContent = `Good evening${name}`;
+        } else {
+            emptyDashboardTitle.textContent = `Welcome back${name}`;
+        }
+    }
+
+}
+
+async function refreshDashboard() {
+    const [ coursesResponse, notesResponse ] = await Promise.all([
+        fetchDashboardCourses(),
+        loadDashboardNotes()
+    ]);
+
+    if (!coursesResponse.success || !notesResponse.success) return 
+    
+    dashboardCourses = coursesResponse.data;
+    recentNotes = notesResponse.data;
+    renderDashboard();
 }
 
 initializeDashboard();

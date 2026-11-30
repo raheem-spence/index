@@ -1,8 +1,20 @@
 import { fetchSavedNotes } from "../api/notes.js";
+import { fetchCourses } from "../api/courses.js";
 import { initializeSaveNoteButton } from "../script.js";
 import { formatRelativeTime } from "../utilities.js";
 
 const savedNotesSection = document.getElementById('saved-notes-section');
+const savedNotesContainer = document.getElementById('saved-notes-container');
+
+// empty state DOM elements
+const emptyStateContainer = document.getElementById('saved-notes-empty-state');
+
+const emptyStateSubHeading = document.getElementById('empty-state-subheading');
+const emptyStateMessage = document.getElementById('empty-state-message');
+const emptyStateLink = document.getElementById('empty-state-link');
+const emptyStateLinkText = document.getElementById('link-text');
+const bookmarkIcon = document.getElementById('bookmark-icon');
+
 
 const BOOKMARK = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg>`;
 
@@ -13,50 +25,52 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 
 async function initializeSaveNotePage() {
-    try {
-        const savedNotesData = await fetchSavedNotes();
-        savedNotes = savedNotesData;
-    } catch (error) {
-        console.error('Unable to fetch saved notes:', error);
-    }
 
-    if (savedNotes.length === 0) {
-        renderEmptySavedNotes();
+    const [ savedNotesData, courseData ] = await Promise.all([
+        fetchSavedNotes(),
+        fetchCourses()
+    ]);
+
+    console.log(savedNotesData);
+
+    if (!savedNotesData || !courseData) return;
+
+    savedNotes = savedNotesData;
+
+    if (courseData.data.length === 0) {
+        renderEmptySavedNotes('NO_COURSES');
+        return;
+    } else if (savedNotes.length === 0) {
+        renderEmptySavedNotes('NO_SAVED_NOTES');
         return;
     } else {
+        emptyStateContainer.classList.add('hidden');
+        savedNotesContainer.classList.remove('hidden');
         renderSavedNotes(savedNotes);
         return;
     }
 }
 
-function renderEmptySavedNotes() {
+function renderEmptySavedNotes(type) {
 
-    if (!savedNotesSection) return;
+    updateNotesCount(0);
 
-    savedNotesSection.replaceChildren();
+    if (type === 'NO_COURSES') {
+        emptyStateSubHeading.textContent = 'No course study groups yet';
+        emptyStateMessage.textContent = 'Join or create a study group';
+        emptyStateLink.href = '/courses.html';
+        emptyStateLinkText.textContent = 'Go to courses';
+        bookmarkIcon.classList.add('hidden');
+    } else {
+        emptyStateSubHeading.textContent = 'Nothing saved yet';
+        emptyStateMessage.textContent = 'Tap the bookmark on any note to keep it here for exam week.';
+        emptyStateLink.href = '/notes.html';
+        emptyStateLinkText.textContent = 'Browse all notes';
+        bookmarkIcon.classList.remove('hidden');
+    }
 
-    // DOM elements for empty saved notes display
-    const displayContainer = document.createElement('div');
-    displayContainer.classList.add('display-container');
-    const bookmarkSvgContainer = document.createElement('div');
-    bookmarkSvgContainer.innerHTML = BOOKMARK;
-
-    const displayTitleMsg = document.createElement('h2');
-    const displayHelperMsg = document.createElement('p');
-
-    displayTitleMsg.classList.add('display-title-msg');
-    displayHelperMsg.classList.add('display-helper-msg');
-
-    displayTitleMsg.textContent = 'Nothing saved yet';
-    displayHelperMsg.textContent = 'Tap the bookmark on any note to keep it here for exam week.';
-
-    const displayRedirectATag = document.createElement('a');
-    displayRedirectATag.textContent = 'Browse all notes';
-    displayRedirectATag.href = '/notes.html';
-    displayRedirectATag.classList.add('saved-notes-redirect-a-tag');
-
-    displayContainer.append(bookmarkSvgContainer, displayTitleMsg, displayHelperMsg, displayRedirectATag);
-    savedNotesSection.append(displayContainer);
+    savedNotesContainer.classList.add('hidden');
+    emptyStateContainer.classList.remove('hidden');
 }
 
 function renderSavedNotes(notesToRender) {
@@ -77,7 +91,7 @@ function renderSavedNotes(notesToRender) {
         noteItem.classList.add('note-list-element');
 
         const noteATag = document.createElement('a');
-        noteATag.href = `/note-detail.html?id=${note.noteId}&from=dashboard`;
+        noteATag.href = `/note-detail.html?id=${note.noteId}&from=saved`;
 
         const noteOwnerClsDiv = document.createElement('div');
 
@@ -138,7 +152,7 @@ function renderSavedNotes(notesToRender) {
             
             if (savedNotes.length === 0) {
                 updateNotesCount(savedNotes.length);
-                renderEmptySavedNotes();
+                renderEmptySavedNotes('NO_SAVED_NOTES');
                 return;
             } else {
                 renderSavedNotes(savedNotes);

@@ -233,7 +233,22 @@
                         </dialog>
                 </div>
             </header>
-            <div id="notes-section-header">
+            <div id="notes-empty-state" class="empty-state-div hidden">
+                <div id="empty-main-container" class="course-empty-state-container">
+                    <h2 id="empty-state-subheading" class="empty-state-subheading">No notes yet</h2>
+                        <p id="empty-state-message" class="empty-state-message">Be the first to share lecture notes or a study guide with your group.</p>
+                            <div class="empty-state-btns">
+                    <a href="/create-note.html" id="empty-state-link"  class="create-cls-btn">
+                        <div id="plus-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path>
+                        </svg>
+                         </div>
+                         <span id="link-text">Create note</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div id="notes-section-header" class="hidden">
                 <div id="notes-section-top" class="notes-section-top">
                     <h2 class="notes-heading">Notes
                         <span id="note-count" class="note-count"></span>

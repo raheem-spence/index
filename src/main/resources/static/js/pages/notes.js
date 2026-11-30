@@ -1,10 +1,21 @@
 import { loadAllUserAccessibleNotes } from "../api/notes.js";
+import { fetchCourses } from "../api/courses.js";
 import { loadCurrentUser, initializeSaveNoteButton } from "../script.js";
 import { formatRelativeTime } from "../utilities.js";
 
 const BOOKMARK = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg>`;
 
 const noteList = document.getElementById('note-list');
+const notesContainer = document.getElementById('notes-container');
+
+// empty state DOM elements
+const emptyStateContainer = document.getElementById('notes-empty-state');
+
+const emptyStateSubHeading = document.getElementById('empty-state-subheading');
+const emptyStateMessage = document.getElementById('empty-state-message');
+const emptyStateLink = document.getElementById('empty-state-link');
+const emptyStateLinkText = document.getElementById('link-text');
+const plusIcon = document.getElementById('plus-icon');
 
 let allNotes = [];
 let currentUserId = null;
@@ -36,19 +47,32 @@ async function initializeNotesPage() {
     setUpCourseDropdown();
 
     // load data
-    loadAllNotes();
+    loadAllNotesAndCourses();
 }
 
 // =======================================================
 // Data Fetching
 // =======================================================
-async function loadAllNotes() {
-    const response = await loadAllUserAccessibleNotes();
+async function loadAllNotesAndCourses() {
+    const [ notesResponse, coursesResponse ] = await Promise.all([
+        loadAllUserAccessibleNotes(),
+        fetchCourses()
+    ]);
 
-    if (!response || !response.success || !response.data || response.data.length === 0) {
+    if (!notesResponse.success || !coursesResponse.success) return;
+
+    if (coursesResponse.data.length === 0) {
         allNotes = [];
+        renderEmptyState('NO_COURSES');
+        return;
+    } else if (notesResponse.data.length === 0) {
+        allNotes = [];
+        renderEmptyState('NO_NOTES');
+        return;
     } else {
-        allNotes = response.data;
+        allNotes = notesResponse.data;
+        notesContainer.classList.remove('hidden');
+        emptyStateContainer.classList.add('hidden');
         populateCourseFilterFromNotes(allNotes);
     }
 
@@ -311,4 +335,24 @@ function renderEmptyFilteredNotes() {
 
     noResults.append(title);
     noteList.append(noResults);
+}
+
+
+function renderEmptyState(type) {
+    if (type === 'NO_COURSES') {
+        emptyStateSubHeading.textContent = 'No course study groups yet';
+        emptyStateMessage.textContent = 'Join or create a study group';
+        emptyStateLink.href = '/courses.html';
+        emptyStateLinkText.textContent = 'Go to courses';
+        plusIcon.classList.add('hidden');
+    } else {
+        emptyStateSubHeading.textContent = 'No notes yet';
+        emptyStateMessage.textContent = 'Be the first to share lecture notes or a study guide with your group.';
+        emptyStateLink.href = '/create-note.html';
+        emptyStateLinkText.textContent = 'Create note';
+        plusIcon.classList.remove('hidden');
+    }
+
+    notesContainer.classList.add('hidden');
+    emptyStateContainer.classList.remove('hidden');
 }

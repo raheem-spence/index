@@ -103,6 +103,7 @@ function initializeNoteDetailPage() {
     const urlParams = new URLSearchParams(queryString);
     const noteId = urlParams.get('id');
     const from = urlParams.get('from');
+    const courseId = urlParams.get('courseId')
 
     const backATag = document.getElementById('back-link');
     const backDestination = document.getElementById('back-destination');
@@ -111,6 +112,12 @@ function initializeNoteDetailPage() {
         if (from === 'dashboard') {
             backATag.href = '/dashboard.html';
             backDestination.textContent = 'Dashboard';
+        } else if (from === 'saved') {
+            backATag.href = '/saved-notes.html'
+            backDestination.textContent = 'Saved notes';
+        } else if (from === 'course' && courseId) {
+            backATag.href = `/course-detail.html?id=${courseId}`;
+            backDestination.textContent = 'Back to course';
         } else {
             backATag.href = '/notes.html';
             backDestination.textContent = 'All notes'

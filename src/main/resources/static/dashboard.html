@@ -147,7 +147,31 @@
         </span>
     </button>
     <main>
-        <div id="dashboard-container">
+        <div id="dashboard-empty-state" class="empty-state-div hidden">
+            <h1 id="empty-dashboard-title" class="dashboard-title"></h1>
+            <div id="empty-main-container" class="empty-state-container">
+                <h2 class="empty-state-subheading">Your study group starts here</h2>
+                    <p class="empty-state-message">Join a course with an invite code or create one for your study group.</p>
+                        <div class="empty-state-btns">
+                            <button id="empty-join-btn"  class="join-btn">
+                                <div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-plus preview-icon">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>
+                                    <line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line>
+                                    </svg>
+                                </div>
+                            Join course
+                            </button>
+                <button id="empty-create-btn"  class="create-cls-btn">
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path>
+                    </svg>
+                     </div>Create course
+                </button>
+                </div>
+            </div>
+        </div>
+        <div id="dashboard-container" class="hidden">
             <div class="dashboard-header" id="dashboard-header">
                 <div class="dashboard-title-container">
                     <h1 class="dashboard-title" id="dashboard-title"></h1>
@@ -157,7 +181,7 @@
                     <button class="join-btn" id="join-btn">
                         <div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" 
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" 
                             class="lucide lucide-user-plus preview-icon">
                             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>
                             <line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line>
@@ -168,7 +192,7 @@
                     <button class="create-cls-btn" id="create-cls-btn">
                         <div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" 
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" 
                             class="lucide lucide-plus h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path>
                             </svg>
                         </div>
@@ -176,7 +200,38 @@
                     </button>
                 </div>
             </div>
-            <div class="dashboard-content" id="dashboard-content"></div>
+            <div class="dashboard-content" id="dashboard-content">
+                <section id="courses-section">
+                    <div class="courses-header">
+                        <h2 class="courses-heading">My courses</h2>
+                        <a href="/courses.html" class="all-courses-btn">View all</a>
+                    </div>
+                    <div id="courses-grid"  class="courses-grid"></div>
+                </section>
+                <section id="notes-section">
+                    <div class="courses-header">
+                        <h2 class="courses-heading">Recent Notes</h2>
+                        <a id="all-notes-link" href="/notes.html" class="all-courses-btn hidden">View all</a>
+                    </div>
+                    <div id="notes-empty-state" class="dashboard-empty-state-container hidden">
+                        <h2 class="empty-state-subheading">Notes from your courses will appear here</h2>
+                        <p class="empty-state-message">Be the first to share notes in one of your study groups.</p>
+                            <div class="empty-state-btns">
+                                <a href="/create-note.html" class="create-cls-btn">
+                                    <div>
+                                        <!-- plus icon -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" 
+                                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" 
+                                        class="lucide lucide-plus h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path>
+                                        </svg>
+                                    </div>
+                                Create note
+                                </a>
+                            </div>
+                    </div>
+                    <ul id="notes-list" class="note-list hidden"></ul>
+                </section>
+            </div>
         </div>
     </main>
 </body>

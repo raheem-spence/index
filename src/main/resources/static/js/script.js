@@ -244,10 +244,10 @@ function initializeFeedbackModal() {
             if (!response) throw new Error ('Feedback submission failed');
 
             closeDialog();
-            alert('Thank you for your feedback!');
+            showToast('Thank you for your feedback!');
         } catch (err) {
             console.error(err);
-            alert('Could not send feedback. Please try again.');
+            showToast('Could not send feedback. Please try again.', 'error');
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Send';

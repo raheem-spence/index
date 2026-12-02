@@ -140,23 +140,29 @@
         </span>
     </button>
     <main>
-        <div id="saved-notes-empty-state" class="hidden">
+        <div id="saved-notes-empty-state" class="empty-state-div hidden">
             <div class="save-notes-title-container">
                 <h1 class="dashboard-title">Saved notes</h1>
             </div>
             <section id="empty-saved-notes-section">
-                <div class="display-container">
+                <div class="empty-state-container">
                     <div id="bookmark-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z">
                             </path>
                         </svg>
                     </div>
-                    <h2 id="empty-state-subheading" class="display-title-msg">Nothing saved yet</h2>
-                    <p id="empty-state-message" class="display-helper-msg">Tap the bookmark on any note to keep it here for exam week.</p>
-                    <a href="/notes.html" id="empty-state-link" class="saved-notes-redirect-a-tag">
-                        <span id="link-text"></span> 
-                    </a>
+                    <h2 id="empty-state-subheading" class="empty-state-subheading">Nothing saved yet</h2>
+                    <p id="empty-state-message" class="empty-state-message">Tap the bookmark on any note to keep it here for exam week.</p>
+                    <div class="empty-state-btns">
+                        <a href="/notes.html" id="empty-state-link" class="create-cls-btn">
+                            <div id="plus-icon" class="hidden">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path>
+                            </svg>
+                             </div>
+                            <span id="link-text"></span> 
+                        </a>
+                    </div>
                 </div>
             </section>
         </div>

@@ -30,7 +30,7 @@ async function renderPublicNoteDetail(noteId) {
     try {
         const noteData = await getPublicNote(noteId);
         if (!noteData) {
-            showError(`Note unavailable`, `This note may be private, deleted, or the link may be incorrect. If you belong to this course, try siging in.`, 'no-note');
+            showError(`Note unavailable`, `This note may be private, deleted, or the link may be incorrect. If you belong to this course, try logging in.`, 'no-note');
             return;
         }
 
@@ -63,7 +63,7 @@ async function renderPublicNoteDetail(noteId) {
     } catch (error) {
 
         if (error.status === 404) {
-            showError(`Note unavailable`, `This note may be private, deleted, or the link may be incorrect.\n If you belong to this course, try siging in.`, 'no-note');
+            showError(`Note unavailable`, `This note may be private, deleted, or the link may be incorrect.\n If you belong to this course, try logging in.`, 'no-note');
         } else {
             showError(`Couldn't load this note`, `Check your connection and try again.`, 'no-wifi', () => renderPublicNoteDetail(noteId));
         }
@@ -220,7 +220,7 @@ function showError(mainMessage, helperMsg, type = 'no-note', retryFn = null) {
         const signInBtn = document.createElement('a');
         signInBtn.href = '/signup.html';
         signInBtn.classList.add('retry-btn');
-        signInBtn.textContent = 'Sign in';
+        signInBtn.textContent = 'Log in';
         btnsContainer.prepend(signInBtn);
     }
 

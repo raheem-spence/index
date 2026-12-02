@@ -1,4 +1,4 @@
-import { fetchSavedNotes } from "../api/notes.js";
+import { fetchSavedNotes, loadAllUserAccessibleNotes } from "../api/notes.js";
 import { fetchCourses } from "../api/courses.js";
 import { initializeSaveNoteButton } from "../script.js";
 import { formatRelativeTime } from "../utilities.js";
@@ -14,6 +14,7 @@ const emptyStateMessage = document.getElementById('empty-state-message');
 const emptyStateLink = document.getElementById('empty-state-link');
 const emptyStateLinkText = document.getElementById('link-text');
 const bookmarkIcon = document.getElementById('bookmark-icon');
+const plusIcon = document.getElementById('plus-icon');
 
 
 const BOOKMARK = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></svg>`;
@@ -26,20 +27,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function initializeSaveNotePage() {
 
-    const [ savedNotesData, courseData ] = await Promise.all([
+    const [ savedNotesData, courseData, allNotesData ] = await Promise.all([
         fetchSavedNotes(),
-        fetchCourses()
+        fetchCourses(),
+        loadAllUserAccessibleNotes()
     ]);
 
     console.log(savedNotesData);
 
-    if (!savedNotesData || !courseData) return;
+    if (!savedNotesData || !courseData || !allNotesData) return;
 
     savedNotes = savedNotesData;
 
     if (courseData.data.length === 0) {
         renderEmptySavedNotes('NO_COURSES');
         return;
+    } else if (allNotesData.data.length === 0) {
+        renderEmptySavedNotes('NO_NOTES')
     } else if (savedNotes.length === 0) {
         renderEmptySavedNotes('NO_SAVED_NOTES');
         return;
@@ -60,12 +64,21 @@ function renderEmptySavedNotes(type) {
         emptyStateMessage.textContent = 'Join or create a study group';
         emptyStateLink.href = '/courses.html';
         emptyStateLinkText.textContent = 'Go to courses';
+        plusIcon.classList.add('hidden');
         bookmarkIcon.classList.add('hidden');
-    } else {
+    } else if (type === 'NO_NOTES') {
+        emptyStateSubHeading.textContent = 'No notes available to save';
+        emptyStateMessage.textContent = 'Be the first in your study group to create a note';
+        emptyStateLink.href = '/create-note.html';
+        emptyStateLinkText.textContent = 'Create note';
+        plusIcon.classList.remove('hidden');
+        bookmarkIcon.classList.add('hidden');
+    } else if (type === 'NO_SAVED_NOTES') {
         emptyStateSubHeading.textContent = 'Nothing saved yet';
         emptyStateMessage.textContent = 'Tap the bookmark on any note to keep it here for exam week.';
         emptyStateLink.href = '/notes.html';
         emptyStateLinkText.textContent = 'Browse all notes';
+        plusIcon.classList.add('hidden')
         bookmarkIcon.classList.remove('hidden');
     }
 

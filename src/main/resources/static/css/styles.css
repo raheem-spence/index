@@ -1,11 +1,16 @@
 @import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist:ital,wght@0,100..900;1,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Geist:ital,wght@0,100..900;1,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 :root {
     --error-clr: #972121;
     --text-clr: #ffffff;
+    --primary: oklch(45% .08 195);
+    --muted-foreground: oklch(55% .012 230);
+    --text-primary: oklch(20% .01 230);
 }
 
 body {
-    font-family: 'Lato', sans-serif;
+    font-family: 'Geist', sans-serif;
 }
 
 .login-signup h2 {
@@ -66,13 +71,13 @@ input[type="password"] {
 }
 
 input:hover {
-    border-color: #222224;
-    outline: solid 1px #222224;
+    border-color: var(--primary);
+    outline: solid 1px var(--primary);
 }
 
 input:focus {
-    border-color: #222224;
-    outline: solid 2px #222224;
+    border-color: var();
+    outline: solid 2px var(--primary);
 }
 
 button {
@@ -80,21 +85,28 @@ button {
     height: 50px;
     border: none;
     border-radius: 6px;
-    background-color: #1f1e1e;
+    background-color: var(--primary);
     color: white;
     cursor: pointer;
     font-weight: 800;
     margin-top: 8px;
+    transition: border-radius 0.15s ease, opacity 0.15s ease;
 }
 
 button:hover {
-    border-radius: 0px;
+    opacity: 0.92;
 }
 
 a {
     display: inline-block;
-    color: #0768cf;
+    color: var(--muted-foreground);
     text-decoration: underline;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--text-primary);
 }
 
 .login-links {

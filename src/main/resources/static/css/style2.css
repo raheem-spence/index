@@ -113,7 +113,12 @@ aside{
     justify-content: space-between;
     padding: 0px 8px 8px 18px;
     margin-top: 14px;
+}
 
+.public-note-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .index-logo {
@@ -1149,7 +1154,6 @@ dialog.modal-dialog:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
-    margin-bottom: 32px;
 }
 
 .btn-container {
@@ -1431,7 +1435,7 @@ dialog.modal-dialog:focus-visible {
 }
 
 .course-view-name {
-    font-family: Fraunces, serif;
+    font-family: Geist, serif;
     font-size: 22px;
     font-weight: 600;
 }
@@ -1439,7 +1443,7 @@ dialog.modal-dialog:focus-visible {
 .members-btn {
     display: flex;
     align-items: center;
-    font-family: Figtree, sans-serif;
+    font-family: Geist, sans-serif;
     gap: 0.4rem;
     border-radius: 999px;
     border: 1px solid rgba(0, 0, 0, 0.07);
@@ -1546,7 +1550,7 @@ dialog.modal-dialog:focus-visible {
     font-size: 20px;
     font-weight: 600;
     letter-spacing: -0.02em;
-    font-family: Fraunces, serif;
+    font-family: Geist, serif;
 }
 
 .modal-close-btn {
@@ -1605,7 +1609,7 @@ dialog.modal-dialog:focus-visible {
     font-size: 11px;
     color: #141414;
     font-weight: 700;
-    font-family: Figtree, sans-serif;
+    font-family: Geist, sans-serif;
 }
 
 .member-name-div {
@@ -1615,13 +1619,13 @@ dialog.modal-dialog:focus-visible {
 }
 
 .member-name {
-    font-family: Figtree, sans-serif;
+    font-family: Geist, sans-serif;
     font-size: 14px;
     font-weight: 600;
 }
 
 .current-user-span {
-    font-family: Figtree, sans-serif;
+    font-family: Geist, sans-serif;
     font-size: 11px;
     background-color:var(--soft-accent);
     color: var(--primary);
@@ -1711,14 +1715,14 @@ dialog.modal-dialog:focus-visible {
 }
 
 .notes-section-title {
-    font-family: Figtree, sans-serif;
+    font-family: Geist, sans-serif;
     font-size: 13px;
     font-weight: 700;
     color: #141414;
 }
 
 .notes-total {
-    font-family: Figtree, sans-serif;
+    font-family: Geist, sans-serif;
     font-size: 11px;
     font-weight: 600;
     color: var(--primary);
@@ -1762,7 +1766,7 @@ dialog.modal-dialog:focus-visible {
 }
 
 .create-note-title {
-    font-family: Fraunces, serif;
+    font-family: Geist, serif;
     font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -1771,7 +1775,7 @@ dialog.modal-dialog:focus-visible {
 }
 
 .create-note-msg {
-    font-family: Figtree, sans-serif;
+    font-family: Geist, sans-serif;
     font-size: 13px;
     color: var(--muted-foreground);
 }
@@ -1780,7 +1784,7 @@ dialog.modal-dialog:focus-visible {
     background: #ebebea;
     border-radius: 999px;
     color: var(--muted-foreground);
-    font-family: Figtree, sans-serif;
+    font-family: Geist, sans-serif;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.07em;
@@ -1797,7 +1801,7 @@ dialog.modal-dialog:focus-visible {
 }
 
 .modal-note-title {
-    font-family: Fraunces, sans-serif;
+    font-family: Geist, sans-serif;
     font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -1830,7 +1834,7 @@ dialog.modal-dialog:focus-visible {
     justify-content: center;
     align-items: center;
     gap: 8px;
-    font-family: Figtree, sans-serif;
+    font-family: Geist, sans-serif;
     font-size: 14px;
     font-weight: 600;
     background-color: var(--primary);
@@ -3168,9 +3172,9 @@ dialog.modal-dialog:focus-visible {
     height: 40vh;
 }
 
-.display-container svg {
+/* .display-container svg {
     color: var(--muted-foreground);
-}
+} */
 
 .error-title-msg {
     font-family: inherit;
@@ -4200,23 +4204,21 @@ dialog.modal-dialog:focus-visible {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 12px;
+    padding: 18px 232px;
     border-bottom: 1px solid var(--border);
   }
 
   .sign-in-btn {
-    background-color: transparent;
-    border-radius: 6px;
-    padding: 8px 12px;
-    color: var(--text-primary);
+    color: var(--muted-foreground);
     font-family: inherit;
     font-size: .875rem;
     text-decoration: none;
-    transition: background-color 0.15s ease;
+    transition: color 0.15s ease;
+    font-weight: 500;
   }
 
   .sign-in-btn:hover {
-    background-color: var(--bg-secondary);
+   color: var(--text-primary);
   }
 
   .public-note-footer span {
@@ -4382,3 +4384,514 @@ dialog.modal-dialog:focus-visible {
     width: fit-content;
   }
 
+  #bookmark-icon {
+    color: var(--muted-foreground);
+  }
+
+  /* landing page */
+
+  .index-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease;
+    padding: 12px 180px;
+    background-color: var(--background);
+  }
+
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: inherit;
+  }
+
+  .header-container a {
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .header-logo-div {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-nav {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .login-link {
+    color: var(--muted-foreground);
+    font-size: .875rem;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+
+  .home-link {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-weight: 600;
+    transition: color 0.15s ease;
+    text-decoration: none;
+  }
+
+  .login-link:hover {
+    color: var(--text-primary);
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 112px 32px 0px 32px;
+    font-family: inherit;
+  }
+
+  .hero h1 {
+    font-size: 76px;
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+
+  .hero p {
+    color: var(--muted-foreground);
+    font-weight: 500;
+    margin-top: 20px;
+  }
+
+  .landing-page-btns {
+    display: inline-flex;
+    margin-top: 20px;
+    gap: 8px;
+    font-size: 1.25rem;
+  }
+
+  .get-started-btn, .sample-btn {
+    font-size: 15px;
+    height: 42px;
+    padding: 0 18px;
+  }
+
+  .dashboard-slice {
+    border: 1px solid var(--border);
+    max-width: 72rem;
+    margin: 80px auto 0px auto;
+    border-radius: 6px;
+    mask-image: linear-gradient(#000 85%, transparent);
+  }
+
+  .top-page-div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+  }
+
+  .fake-page-options {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .size-2-5 {
+    height: 10px;
+    width: 10px;
+    border-radius: 9999px;
+    background-color: #e4e4e7;
+  }
+
+  .url-bar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 24rem;
+    width: 100%;
+    font-size: 12px;
+    padding-inline: 12px;
+    background-color: #f4f4f5;
+    border-radius: .375rem;
+    margin: 0 auto;
+    height: 1.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .space-div {
+    width: 38px;
+  }
+
+.dashboard-main {
+    display: flex;
+    height: 515px;
+}
+
+.dashboard-slice aside {
+    position: static;
+    top: auto;
+    left: auto;
+    height: 100%;
+}
+
+.horizontal-divider {
+    border-top: 1px solid var(--border);
+}
+
+.features-heading, .instructions-heading, .cta-heading {
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: -.04em;
+    line-height: 1;
+    font-size: 48px;
+}
+
+.features, .instructions {
+    padding: 120px 180px 0px 180px;
+}
+
+.cta {
+    padding: 64px 120px;
+}
+
+.instructions {
+    margin-bottom: 30px;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1.5rem;
+    margin-top: 48px;
+}
+
+.tile-full {
+    display: flex;
+    justify-content: space-between;
+    gap: 215px;
+    align-items: center;
+    grid-column: 1 / -1;
+}
+
+.tile {
+    font-family: inherit;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px
+}
+
+.tile h3 {
+    font-size: 20px;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.tile p {
+    margin-top: 4px;
+    font-size: 14.5px;
+    color: var(--muted-foreground);
+}
+
+.demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f5f6;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    margin-top: 28px;
+    gap: 16px;
+    height: 200px;
+}
+
+.demo-join-code {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.demo-join-code span, .demo-join-code em {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Geist mono;
+    color: var(--text-primary);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 42px;
+    height: 52px;
+    padding: 4px;
+    font-weight: 500;
+    font-size: 22px;
+}
+
+.demo-join-code em {
+    background-color: transparent;
+    border: none;
+    width: 12px;
+    font-size: 20px;
+    color: var(--muted-foreground);
+}
+
+.demo-join-code-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Geist mono;
+    font-size: 12.5px;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-weight: 500;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 8px 12px;
+    width: fit-content;
+    gap: 8px;
+    transition: background-color 0.15s ease;
+}
+
+.demo-join-code-btn:hover {
+    background-color: #ebebea;
+}
+
+.demo-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    padding: 26px 10px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    background-color: var(--card);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    width: 100%;
+}
+
+
+.demo-dropzone:hover, .demo-dropzone:focus-visible {
+    border-color: var(--muted-foreground);
+    outline: none;
+}
+
+.demo-dropzone-container {
+    width: 100%;
+}
+
+.demo-dropzone-section {
+    width: 100%;
+}
+
+.note-tile {
+    width: 100%;
+    margin-top: 0;
+}
+
+.note-tile-header {
+    white-space: nowrap;
+}
+
+.demo-type {
+    width: 100%;
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+.demo-background {
+    background-color: var(--card);
+}
+
+.steps {
+    font-family: inherit;
+    color: var(--text-primary);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-top: 48px;
+}
+
+.step {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    border-right: 1px solid var(--border);
+    padding: 28px;
+}
+
+.step:last-child {
+    border-right: none;
+}
+
+.number {
+    background-color: oklch(96% 0.015 195);
+    font-family: Geist mono;
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 12px;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.landing-cta-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.landing-footer {
+    margin-top: 64px;
+    border-top: 1px solid var(--border);
+    padding: 0 180px;
+}
+
+.footer-div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+}
+
+.footer-div small, .footer-div p {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    font-family: Geist mono;
+}
+
+.footer-div p {
+    font-family: Geist;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    /* Keep your vertical spacing (120px/48px), just shrink the 180px side gutters to 20px */
+    .index-header {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  
+    .hero {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  
+    .features,
+    .instructions, .cta {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  
+    .landing-footer {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .bento-grid {
+      grid-template-columns: 1fr; /* stacks cards vertically in one neat column */
+    }
+  
+    /* The bottom card that has the big gap */
+    .tile-full {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .tile-full {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: stretch; /* lets the inner elements take full card width */
+      }      
+  }
+
+  @media (max-width: 768px) {
+    .steps {
+      grid-template-columns: 1fr; /* 1 column instead of 3 */
+    }
+  
+    .step {
+      border-right: none; /* remove desktop vertical divider */
+    }
+  
+    .step:not(:last-child) {
+      border-bottom: 1px solid var(--border); /* horizontal divider between stacked steps */
+      padding-bottom: 2rem;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+        line-height: 1.1;
+      }
+  }
+
+  @media (max-width: 640px) {
+    .footer-div {
+      flex-direction: column;
+      height: auto;
+      padding: 24px 0;
+      gap: 12px;
+      text-align: center;
+    }
+  }  
+
+  .dashboard-slice {
+    overflow-x: hidden; /* prevents the wide mockup from blowing out the page width */
+  }
+  
+  .index-header.scrolled {
+    border-bottom-color: var(--border);
+  }
+  
+  .rotating-subject {
+    color: var(--primary);
+    display: inline-block;
+    white-space: nowrap;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .rotating-subject.fade-out {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  .rotating-subject.snap-bottom {
+    transition: none;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .hero-second-line {
+    display: inline-block;
+    white-space: nowrap;
+  }

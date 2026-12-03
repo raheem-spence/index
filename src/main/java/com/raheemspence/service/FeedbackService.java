@@ -8,7 +8,7 @@ import com.raheemspence.repository.UserRepository;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.mail.SimpleMailMessage;
+import com.raheemspence.service.FeedbackMailer;
 
 
 
@@ -16,39 +16,32 @@ import org.springframework.mail.SimpleMailMessage;
 public class FeedbackService {
     private final FeedbackRepository feedbackRepository;
     private final UserRepository userRepository;
-    private final JavaMailSender javaMailSender;
+    private final FeedbackMailer feedbackMailer;
 
     public FeedbackService(FeedbackRepository feedbackRepository,
                            UserRepository userRepository,
-                           JavaMailSender javaMailSender) {
+                           FeedbackMailer feedbackMailer) {
         this.feedbackRepository = feedbackRepository;
         this.userRepository = userRepository;
-        this.javaMailSender = javaMailSender;
+        this.feedbackMailer = feedbackMailer;
 
     }
 
     @Transactional
     public void submitFeedback(Long userId, FeedbackRequest request) {
+        String message = request.message().trim();
+
         Feedback feedback = new Feedback();
 
         feedback.setUserId(userId);
-        feedback.setMessage(request.message().trim());
+        feedback.setMessage(message);
         feedbackRepository.save(feedback);
 
-        User user = userRepository.findById(userId).orElse(null);
 
+        String senderEmail = userRepository.findById(userId)
+                .map(User::getEmail)
+                .orElse("Unknown user");
 
-        try {
-            String senderEmail = (user != null) ? user.getEmail() : "Unknown User";
-
-            SimpleMailMessage simpleMailMessage = new SimpleMailMessage();
-            simpleMailMessage.setTo("heem1284@gmail.com");
-            simpleMailMessage.setSubject("New Index feedback from " + senderEmail);
-            simpleMailMessage.setText("Feedback from " + senderEmail + ":\n\n" + request.message().trim());
-            javaMailSender.send(simpleMailMessage);
-        } catch (Exception e) {
-            System.err.println("Failed to send feedback email: " + e.getMessage());
-        }
-
+        feedbackMailer.send(senderEmail, message); // runs in the background, doesn't block
     }
 }

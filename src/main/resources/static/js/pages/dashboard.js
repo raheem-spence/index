@@ -77,8 +77,27 @@ async function initializeDashboard() {
     }
 
 
+
+
     // Show user info
     const user = await loadCurrentUser();
+
+    const isDismissed = sessionStorage.getItem('demo_banner_dismissed');
+
+    if (user?.email === 'alex.rivera@bates.edu' && !isDismissed) {
+        const banner = document.getElementById('demo-banner');
+        const bannerCloseBtn = document.getElementById('close-banner-btn');
+
+        if (banner && bannerCloseBtn) {
+            banner.classList.remove('hidden');
+
+            bannerCloseBtn.addEventListener('click', () => {
+                banner.classList.add('hidden');
+                sessionStorage.setItem('demo_banner_dismissed', 'true');
+            })
+        }
+
+    }
     dashboardMessages(user, dashboardTitle, emptyDashboardTitle, dashboardMessage);
 
     await refreshDashboard();

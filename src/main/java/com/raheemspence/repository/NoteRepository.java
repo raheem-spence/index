@@ -7,6 +7,7 @@ import org.springframework.data.repository.query.Param;
 
 import org.springframework.data.domain.Pageable;
 import java.util.List;
+import java.util.Optional;
 
 public interface NoteRepository extends JpaRepository<Note, Long> {
 
@@ -20,4 +21,6 @@ public interface NoteRepository extends JpaRepository<Note, Long> {
 
     // Get note count for a course
     long countByCourseId(Long courseId);
+
+    Optional<Note> findByCourseIdAndTitle(Long courseId, String title);
 }

@@ -5,6 +5,7 @@ import com.raheemspence.dto.request.SignUpRequest;
 import com.raheemspence.dto.response.SignUpResponse;
 import com.raheemspence.model.User;
 import com.raheemspence.service.AuthService;
+import com.raheemspence.service.DemoSeedService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -28,11 +29,14 @@ import java.util.List;
 public class AuthController {
 
     private final AuthService authService;
+    private final DemoSeedService demoSeedService;
     private final SecurityContextRepository securityContextRepository;
 
     public AuthController(AuthService authService,
+                          DemoSeedService demoSeedService,
                           SecurityContextRepository securityContextRepository) {
         this.authService = authService;
+        this.demoSeedService = demoSeedService;
         this.securityContextRepository = securityContextRepository;
     }
 
@@ -99,5 +103,23 @@ public class AuthController {
         response.addCookie(cookie);
 
         return ResponseEntity.ok("Logged out successfully");
+    }
+
+    @PostMapping("/demo")
+    public ResponseEntity<?> demoLogin(HttpServletResponse httpServletResponse,
+                                       HttpServletRequest httpServletRequest,
+                                       HttpSession httpSession) {
+        User user = demoSeedService.seedDemoWorkspace();
+        httpSession.setAttribute("userId", user.getId());
+
+        UsernamePasswordAuthenticationToken authToken =
+                new UsernamePasswordAuthenticationToken(user.getEmail(), null, List.of());
+
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(authToken);
+
+        securityContextRepository.saveContext(context, httpServletRequest, httpServletResponse);
+
+        return ResponseEntity.ok("Demo workspace log in successful");
     }
 }

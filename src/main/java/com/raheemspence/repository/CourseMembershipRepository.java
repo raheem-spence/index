@@ -30,6 +30,8 @@ public interface CourseMembershipRepository extends JpaRepository<CourseMembersh
 
     List<CourseMembership> findByUserId(Long userId);
 
+    List<CourseMembership> findByCourseId(Long courseId);
+
     Optional<CourseMembership> findByUserIdAndCourseId(Long userId, Long courseId);
 
     long countByCourseId(Long courseId);

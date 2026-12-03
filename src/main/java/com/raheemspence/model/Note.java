@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
 
@@ -51,13 +53,16 @@ public class Note {
     @Column(columnDefinition = "TEXT")
     private String content;
 
+    @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
     @Column(nullable = false)
     private boolean isPublic = false;
 
+    @UpdateTimestamp
     private Instant updatedAt;
+
     private Instant deletedAt;
 
 }

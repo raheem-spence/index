@@ -263,15 +263,11 @@ public class NoteService {
 
         Note note = new Note();
 
-        Instant now = Instant.now();
 
         note.setTitle(noteRequest.getTitle());
         note.setContent(noteRequest.getContent());
         note.setOwner(user);
         note.setCourse(course);
-        note.setCreatedAt(now);
-        note.setUpdatedAt(now);
-
 
         Note savedNote = noteRepository.save(note);
 
@@ -345,11 +341,9 @@ public class NoteService {
 
 
         // Set title and content from NoteRequest
-        Instant now = Instant.now();
         note.setTitle(noteRequest.getTitle());
         note.setContent(noteRequest.getContent());
         note.setCourse(course);
-        note.setUpdatedAt(now);
 
         Note savedNote = noteRepository.save(note);
 

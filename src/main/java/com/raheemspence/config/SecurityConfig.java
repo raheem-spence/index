@@ -125,7 +125,7 @@ public class SecurityConfig {
                                 "/signup.html",
                                 "/join.html",
                                 "/public/**",
-                                "/auth/**", // login, register endpoints
+                                "/auth/**", // login, register, demo endpoints
                                 "/css/**", // styles
                                 "/js/**", // scripts need for login
                                 "/assets/**", // images, logos

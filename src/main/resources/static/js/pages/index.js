@@ -1,3 +1,4 @@
+import { demoLogin } from "../api/auth.js";
 
 document.addEventListener('DOMContentLoaded', () => {
     initializeIndexPage();
@@ -12,6 +13,7 @@ function initializeIndexPage() {
     setupStickyHeader();
     setupRotatingHeroText();
     setupCopyCodeButton();
+    setupDemoWorkspaceButton();
 }
 
 function setupStickyHeader() {
@@ -89,4 +91,29 @@ function setupCopyCodeButton() {
             console.error('Unable to copy join code:', error);
         }
     });
+}
+
+function setupDemoWorkspaceButton() {
+    // get workspace buttons
+    const sampleBtns = document.querySelectorAll('.sample-btn');
+
+    sampleBtns.forEach((button) => {
+        button.addEventListener('click', async () => {
+            try {
+                sampleBtns.forEach(b => {
+                    b.disabled = true;
+                    b.textContent = "Entering workspace...";
+                });
+                await demoLogin();
+                window.location.href = '/dashboard.html';
+                
+            } catch (error) {
+                sampleBtns.forEach(b => {
+                    b.disabled = false;
+                    b.textContent = "Explore workspace";
+                })
+                console.error('Unable to log in to demo workspace:', error);
+            }
+        })
+    })
 }

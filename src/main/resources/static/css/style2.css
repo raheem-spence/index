@@ -38,6 +38,7 @@
     --nav-active-text: oklch(0.25 0.01 230);
     --nav-active-bg: oklch(0.93 0.004 220);
     --card: #ffffff;
+    --banner-height: 0px;
 }   
 
 *, *::before, *::after{
@@ -73,6 +74,10 @@ body.no-scroll {
     overflow: hidden;
 }
 
+body:has(#demo-banner:not(.hidden)) {
+    --banner-height: 41px;
+}
+
 body,
 dialog,
 input {
@@ -95,9 +100,9 @@ aside{
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    height: 100dvh;
+    height: calc(100dvh - var(--banner-height));
     width: 240px;
-    top: 0;
+    top: var(--banner-height);
     left: 0;
     position: fixed;
     z-index: 50;
@@ -150,7 +155,7 @@ aside{
 .sidebar-reopen-btn {
     display: none;
     position: fixed;
-    top: 14px;
+    top: calc(var(--banner-height) + 14px);
     left: 14px;
     width: 32px;
     height: 32px;
@@ -4897,4 +4902,57 @@ dialog.modal-dialog:focus-visible {
   .hero-second-line {
     display: inline-block;
     white-space: nowrap;
+  }
+
+  .demo-banner {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 10px 11px 16px;
+    border-bottom: 1px solid #CFDEDD;
+    background-color: #E7F1F0;
+    gap: 10px;
+    box-sizing: border-box;
+    height: 44px;
+  }
+
+  .demo-banner span {
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--primary);
+  }
+
+  .banner-text-div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .banner-text-div svg {
+    color: var(--primary);
+  }
+
+  .close-banner-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: transparent;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    height: 28px;
+    width: 28px;
+    transition: background-color 0.15s ease;
+    color: var(--primary);
+
+  }
+
+  .close-banner-btn:hover {
+    background-color: rgba(34, 96, 94, 0.08);
   }

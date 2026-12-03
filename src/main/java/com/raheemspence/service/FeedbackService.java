@@ -5,10 +5,9 @@ import com.raheemspence.model.Feedback;
 import com.raheemspence.model.User;
 import com.raheemspence.repository.FeedbackRepository;
 import com.raheemspence.repository.UserRepository;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.raheemspence.service.FeedbackMailer;
+
 
 
 

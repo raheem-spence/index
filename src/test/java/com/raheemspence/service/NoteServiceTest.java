@@ -5,10 +5,7 @@ import com.raheemspence.dto.response.NoteResponse;
 import com.raheemspence.model.Course;
 import com.raheemspence.model.Note;
 import com.raheemspence.model.User;
-import com.raheemspence.repository.CourseMembershipRepository;
-import com.raheemspence.repository.CourseRepository;
-import com.raheemspence.repository.NoteRepository;
-import com.raheemspence.repository.UserRepository;
+import com.raheemspence.repository.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -42,6 +39,9 @@ class NoteServiceTest {
 
     @Mock
     private CourseMembershipRepository courseMembershipRepository;
+
+    @Mock
+    private NoteAttachmentRepository noteAttachmentRepository;
 
     @InjectMocks
     private NoteService noteService;
@@ -309,6 +309,7 @@ class NoteServiceTest {
         note.setCourse(course);
         note.setOwner(user);
         note.setCreatedAt(Instant.now());
+        note.setUpdatedAt(Instant.now());
 
         NoteRequest noteRequest = new NoteRequest();
         noteRequest.setTitle("Anime side characters");

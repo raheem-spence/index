@@ -238,10 +238,11 @@ function initializeFeedbackModal() {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json'},
-                body: JSON.stringify({ message })
+                body: JSON.stringify({ message }),
+                signal: AbortSignal.timeout(10000) // gives up after 10 seconds of hanging
             });
             
-            if (!response) throw new Error ('Feedback submission failed');
+            if (!response.ok) throw new Error (`Feedback submission failed: ${response.status}`);
 
             closeDialog();
             showToast('Thank you for your feedback!');

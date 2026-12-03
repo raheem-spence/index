@@ -1,7 +1,7 @@
 
 export async function fetchCurrentUser() {
     try {
-        const response = await fetch('/users/me', {
+        const response = await fetch('/api/users/me', {
             method: 'GET',
             credentials: 'include'
         });
@@ -28,7 +28,7 @@ export async function fetchCurrentUser() {
 }
 
 export async function updateUserProfile(firstName, lastName) {
-    const response = await fetch('/users/profile', {
+    const response = await fetch('/api/users/profile', {
         method: 'PATCH',
         credentials: 'include',
         headers: {

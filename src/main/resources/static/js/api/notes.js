@@ -3,7 +3,7 @@
 export async function loadDashboardNotes() {
     try {
         // 1. send the network request
-        const response = await fetch(`/courses/notes`, {
+        const response = await fetch(`/api/notes`, {
             method: 'GET',
             credentials: 'include'
         });
@@ -34,7 +34,7 @@ export async function loadDashboardNotes() {
 
 export async function loadAllUserAccessibleNotes() {
     try {
-        const response = await fetch(`/courses/notes/all`, {
+        const response = await fetch(`/api/notes/all`, {
             method: 'GET',
             credentials: 'include'
         });
@@ -64,7 +64,7 @@ export async function loadAllUserAccessibleNotes() {
 export async function loadNotes(courseId) {
     try {
         // 1. send the network request
-        const response = await fetch(`/courses/${courseId}/notes`, {
+        const response = await fetch(`/api/notes/course/${courseId}`, {
             method: 'GET',
             credentials: 'include'
         });
@@ -96,7 +96,7 @@ export async function loadNotes(courseId) {
 
 export async function createNote(courseId, noteData) {
     try {
-        const response = await fetch(`/courses/${courseId}/notes`, {
+        const response = await fetch(`/api/notes/course/${courseId}`, {
             method: 'POST',
             credentials: 'include',
             headers: {
@@ -121,7 +121,7 @@ export async function createNote(courseId, noteData) {
 
 export async function updateNote(courseId, noteData, noteId) {
     try {
-        const response = await fetch(`/courses/${courseId}/notes/${noteId}`, {
+        const response = await fetch(`/api/notes/${courseId}/${noteId}`, {
             method: 'PUT',
             credentials: 'include',
             headers: {
@@ -148,7 +148,7 @@ export async function updateNote(courseId, noteData, noteId) {
 
 export async function deleteNote(courseId, noteId) {
     try {
-        const response = await fetch(`/courses/${courseId}/notes/${noteId}`, {
+        const response = await fetch(`/api/notes/${courseId}/${noteId}`, {
             method: 'DELETE',
             credentials: 'include'
         });
@@ -171,20 +171,20 @@ export async function deleteNote(courseId, noteId) {
 
 export async function fetchNoteById(noteId) {
 
-        const response = await fetch(`/courses/notes/${noteId}`, {
+        const response = await fetch(`/api/notes/${noteId}`, {
             method: 'GET',
             credentials: 'include'
         });
 
         if (!response.ok) {
-            throw new Error(`Failed to fetch note: ${response.ok}`);
+            throw new Error(`Failed to fetch note: ${response.status}`);
         }
 
         return await response.json();   
 }
 
 export async function fetchReactionState(noteId) {
-    const response = await fetch(`/notes/${noteId}/reactions`, {
+    const response = await fetch(`/api/notes/${noteId}/reactions`, {
         method: 'GET',
         credentials: 'include'  
     });
@@ -197,7 +197,7 @@ export async function fetchReactionState(noteId) {
 }
 
 export async function toggleReaction(noteId) {
-    const response = await fetch(`/notes/${noteId}/reactions`, {
+    const response = await fetch(`/api/notes/${noteId}/reactions`, {
         method: 'POST',
         credentials: 'include'
     });
@@ -210,7 +210,7 @@ export async function toggleReaction(noteId) {
 }
 
 export async function fetchSavedNoteState(noteId) {
-    const response = await fetch(`/notes/${noteId}/save`, {
+    const response = await fetch(`/api/notes/${noteId}/save`, {
         method: 'GET',
         credentials: 'include'
     });
@@ -223,7 +223,7 @@ export async function fetchSavedNoteState(noteId) {
 }
 
 export async function fetchSavedNotes() {
-    const response = await fetch('/notes/saved', {
+    const response = await fetch('/api/notes/saved', {
         method: 'GET',
         credentials: 'include'
     });
@@ -236,7 +236,7 @@ export async function fetchSavedNotes() {
 }
 
 export async function toggleSaveNote(noteId) {
-    const response = await fetch(`/notes/${noteId}/save`, {
+    const response = await fetch(`/api/notes/${noteId}/save`, {
         method: 'POST',
         credentials: 'include'
     });
@@ -249,7 +249,7 @@ export async function toggleSaveNote(noteId) {
 }
 
 export async function togglePublicNote(noteId, isPublic) {
-    const response = await fetch(`/courses/notes/${noteId}/share`, {
+    const response = await fetch(`/api/notes/${noteId}/share`, {
         method: 'PATCH',
         credentials: 'include',
         headers: {
@@ -259,14 +259,14 @@ export async function togglePublicNote(noteId, isPublic) {
     });
 
     if (!response.ok) {
-        throw new Error(`Failed to toggle save note: ${response.status}`);
+        throw new Error(`Failed to update note sharing: ${response.status}`);
     }
 
     return await response.json();
 }
 
 export async function getPublicNote(noteId) {
-    const response = await fetch(`/courses/public/notes/${noteId}`, {
+    const response = await fetch(`/api/notes/public/${noteId}`, {
         method: 'GET',
         credentials: 'include'
     });

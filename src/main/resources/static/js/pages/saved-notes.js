@@ -33,8 +33,6 @@ async function initializeSaveNotePage() {
         loadAllUserAccessibleNotes()
     ]);
 
-    console.log(savedNotesData);
-
     if (!savedNotesData || !courseData || !allNotesData) return;
 
     savedNotes = savedNotesData;

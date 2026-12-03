@@ -2,7 +2,7 @@
 export async function fetchCourses() {
     try {
         // 1. send the network request
-        const response = await fetch('/course/my-courses', {
+        const response = await fetch('/api/courses/my-courses', {
             method: 'GET',
             credentials: 'include'
         });
@@ -34,7 +34,7 @@ export async function fetchCourses() {
 
 export async function fetchDashboardCourses() {
     try {
-        const response = await fetch('/course/dashboard', {
+        const response = await fetch('/api/courses/dashboard', {
             method: 'GET',
             credentials: 'include'
         });
@@ -63,7 +63,7 @@ export async function fetchDashboardCourses() {
 
 export async function fetchCourseDetails(courseId) {
     try {
-        const response = await fetch(`/course/${courseId}`, {
+        const response = await fetch(`/api/courses/${courseId}`, {
             method: 'GET',
             credentials: 'include'
         });
@@ -92,7 +92,7 @@ export async function fetchCourseDetails(courseId) {
 
 export async function fetchCourseMembers(courseId) {
     try {
-        const response = await fetch(`/course/${courseId}/members`, {
+        const response = await fetch(`/api/courses/${courseId}/members`, {
             method: 'GET',
             credentials: 'include'
         });
@@ -121,7 +121,7 @@ export async function fetchCourseMembers(courseId) {
 
 export async function createCourse(courseName) {
     try {
-        const response = await fetch(`/course/create`, {
+        const response = await fetch(`/api/courses`, {
             method: 'POST',
             credentials: 'include',
             headers: {
@@ -154,7 +154,7 @@ export async function createCourse(courseName) {
 
 export async function joinCourse(joinCode) {
     try {
-        const response = await fetch('/course/join', {
+        const response = await fetch('/api/courses/join', {
             method: 'POST',
             credentials: 'include',
             headers: {
@@ -186,7 +186,7 @@ export async function joinCourse(joinCode) {
 }
 
 export async function leaveCourse(courseId) {
-    const response = await fetch(`/course/${courseId}/leave`, {
+    const response = await fetch(`/api/courses/${courseId}/leave`, {
         method: 'DELETE',
         credentials: 'include'
     });

@@ -1,6 +1,6 @@
 // add logout fetch
 export async function logoutUser() {
-    const response = await fetch(`/auth/logout`, {
+    const response = await fetch(`/api/auth/logout`, {
         method: 'POST',
         credentials: 'include'
     });
@@ -14,7 +14,7 @@ export async function logoutUser() {
 
 // demo login
 export async function demoLogin() {
-    const response = await fetch(`/auth/demo`, {
+    const response = await fetch(`/api/auth/demo`, {
         method: 'POST',
         credentials: 'include'
     });

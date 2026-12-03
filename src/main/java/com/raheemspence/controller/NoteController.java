@@ -12,12 +12,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-
 import java.util.List;
 
-@CrossOrigin(origins = "http://127.0.0.1:5500")
 @RestController
-@RequestMapping("/courses")
+@RequestMapping("/api/notes")
 public class NoteController {
 
     private final NoteService noteService;
@@ -27,7 +25,7 @@ public class NoteController {
         this.noteService = noteService;
     }
 
-    @GetMapping("/notes/all")
+    @GetMapping("/all")
     public List<NoteResponse> getAllNotes(HttpSession httpSession) {
         // Get user by id
         Long userId = (Long) httpSession.getAttribute("userId");
@@ -39,7 +37,7 @@ public class NoteController {
         return noteService.getAllNotes(userId);
     }
 
-    @GetMapping("/notes")
+    @GetMapping
     public List<NoteResponse> getRecentNotes(HttpSession httpSession) {
         // Get user by id
         Long userId = (Long) httpSession.getAttribute("userId");
@@ -51,7 +49,7 @@ public class NoteController {
         return noteService.getRecentNotes(userId);
     }
 
-    @GetMapping("/notes/{noteId}")
+    @GetMapping("/{noteId}")
     public NoteResponse getNoteById(@PathVariable Long noteId, HttpSession httpSession) {
         Long userId = (Long) httpSession.getAttribute("userId");
 
@@ -62,7 +60,7 @@ public class NoteController {
         return noteService.getNoteById(noteId);
     }
 
-    @GetMapping("/{courseId}/notes")
+    @GetMapping("/course/{courseId}")
     public List<NoteResponse> getNotes(@PathVariable Long courseId, HttpSession httpSession) {
 
         // Get user by id
@@ -79,7 +77,7 @@ public class NoteController {
 
         @Valid tells Spring that before calling my method, validate the request body using annotations like @NotBlank
      */
-    @PostMapping("/{courseId}/notes")
+    @PostMapping("/course/{courseId}")
     public NoteResponse createNote(@Valid @RequestBody NoteRequest noteRequest, @PathVariable Long courseId,
                                    HttpSession httpSession) {
         // Get user id
@@ -89,7 +87,7 @@ public class NoteController {
 
     }
 
-    @DeleteMapping("/{courseId}/notes/{noteId}")
+    @DeleteMapping("/{courseId}/{noteId}")
     public void deleteNote(@PathVariable Long noteId, @PathVariable Long courseId, HttpSession httpSession) {
         // Get user id
         Long userId = (Long) httpSession.getAttribute("userId");
@@ -100,7 +98,7 @@ public class NoteController {
     /*
         @PathVariable takes data from the URL and passes it into a method parameter
      */
-    @PutMapping("/{courseId}/notes/{noteId}")
+    @PutMapping("/{courseId}/{noteId}")
     public NoteResponse updateNote(@PathVariable Long noteId,
                                    @Valid @RequestBody NoteRequest noteRequest,
                                    HttpSession httpSession, @PathVariable Long courseId) {
@@ -111,7 +109,7 @@ public class NoteController {
     }
 
     // Update public viewing access
-    @PatchMapping("/notes/{noteId}/share")
+    @PatchMapping("/{noteId}/share")
     public NoteShareResponse updatePublicAccess(@PathVariable Long noteId,
                                                 @Valid @RequestBody UpdateShareStatusRequest request,
                                                             HttpSession httpSession) {
@@ -125,7 +123,7 @@ public class NoteController {
         return noteService.togglePublicAccess(noteId, userId, request);
     }
 
-    @GetMapping("/public/notes/{noteId}")
+    @GetMapping("/public/{noteId}")
     public PublicNoteResponse getPublicNote(@PathVariable Long noteId) {
         return noteService.getPublicNote(noteId);
     }

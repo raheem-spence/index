@@ -234,7 +234,7 @@ function initializeFeedbackModal() {
         submitBtn.textContent = 'Sending...';
 
         try {
-            const response = await fetch('/feedback', {
+            const response = await fetch('/api/feedback', {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json'},
@@ -811,7 +811,6 @@ export async function initializeSaveNoteButton(buttonElement, noteId, initialSav
     }
 
     buttonElement.addEventListener('click', async (e) => {
-        console.log('clicked')
         e.preventDefault();
         e.stopPropagation(); // prevent bubbling up to opening the note card
 

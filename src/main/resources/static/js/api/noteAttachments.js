@@ -10,7 +10,7 @@ export async function uploadAttachment(noteId, file) {
 }
 
 export async function fetchAttachments(noteId) {
-    const response = await fetch(`/notes/${noteId}/attachments`, {
+    const response = await fetch(`/api/notes/${noteId}/attachments`, {
         method: 'GET',
         credentials: 'include'
     });
@@ -23,7 +23,7 @@ export async function fetchAttachments(noteId) {
 }
 
 async function requestPresignedUrl(noteId, file) {
-    const response = await fetch(`/notes/${noteId}/attachments/presign`, {
+    const response = await fetch(`/api/notes/${noteId}/attachments/presign`, {
         method: 'POST',
         credentials: 'include',
         headers: { 
@@ -54,7 +54,7 @@ async function uploadFileToS3(uploadUrl, file) {
 }
 
 async function confirmAttachment(noteId, s3Key, file) {
-    const response = await fetch(`/notes/${noteId}/attachments?s3Key=${encodeURIComponent(s3Key)}`, {
+    const response = await fetch(`/api/notes/${noteId}/attachments?s3Key=${encodeURIComponent(s3Key)}`, {
         method: 'POST',
         credentials: 'include',
         headers: {
@@ -71,7 +71,7 @@ async function confirmAttachment(noteId, s3Key, file) {
 }
 
 export async function deleteAttachment(noteId, attachmentId) {
-    const response = await fetch(`/notes/${noteId}/attachments/${attachmentId}`, {
+    const response = await fetch(`/api/notes/${noteId}/attachments/${attachmentId}`, {
         method: 'DELETE',
         credentials: 'include'
     });

@@ -13,9 +13,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
-@CrossOrigin(origins = "http://127.0.0.1:5500")
+
 @RestController
-@RequestMapping("/course")
+@RequestMapping("/api/courses")
 public class CourseController {
     private final CourseService courseService;
 
@@ -61,7 +61,7 @@ public class CourseController {
     }
 
 
-    @PostMapping("/create")
+    @PostMapping
     public CreateCourseResponse createCourse(@Valid @RequestBody CreateCourseRequest createCourseRequest,
                                              HttpSession httpSession) {
 

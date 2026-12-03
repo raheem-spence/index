@@ -12,7 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/notes/{noteId}/attachments")
+@RequestMapping("/api/notes/{noteId}/attachments")
 public class NoteAttachmentController {
 
     private final NoteAttachmentService noteAttachmentService;

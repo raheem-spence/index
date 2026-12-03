@@ -25,7 +25,7 @@ if (loginBtn) {
             const password = document.getElementById("password").value;
 
             try {
-                const response = await fetch("/auth/login", {
+                const response = await fetch("/api/auth/login", {
                     method: "POST",
                     credentials: "include",
                     headers: {
@@ -72,7 +72,7 @@ if (signupForm) {
         const confirmPassword = document.getElementById("confirm-pw").value;
 
         try {
-            const response = await fetch("/auth/signup", {
+            const response = await fetch("/api/auth/signup", {
                 method: "POST",
                 credentials: "include",
                 headers: {

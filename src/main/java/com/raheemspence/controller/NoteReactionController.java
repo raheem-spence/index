@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@RequestMapping("/notes/{noteId}/reactions")
+@RequestMapping("/api/notes/{noteId}/reactions")
 public class NoteReactionController {
 
     private final NoteReactionService noteReactionService;

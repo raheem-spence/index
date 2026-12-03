@@ -25,7 +25,7 @@ import java.util.List;
 @RestController
 
 // Means all routes in this class start with /auth
-@RequestMapping("/auth")
+@RequestMapping("/api/auth")
 public class AuthController {
 
     private final AuthService authService;

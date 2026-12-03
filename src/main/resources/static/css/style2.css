@@ -932,7 +932,10 @@ dialog.modal-dialog:focus-visible {
 }
 
 .empty-sidebar {
-    background-color: blue;
+    font-family: inherit;
+    font-size: .75rem;
+    color: var(--muted-foreground);
+    background-color: transparent;
     padding: 5px;
 }
 

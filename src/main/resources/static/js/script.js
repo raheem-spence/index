@@ -340,11 +340,11 @@ export function renderSideBarCourses(courses)  {
     0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`;
 
     if (courses.length === 0) {
-        const emptyMsgSidebarDiv = document.createElement('div');
+        const emptyMsgSidebar = document.createElement('p');
 
-        emptyMsgSidebarDiv.textContent = "You have no courses yet..."
-        emptyMsgSidebarDiv.classList.add('empty-sidebar');
-        ulContainer.appendChild(emptyMsgSidebarDiv);
+        emptyMsgSidebar.textContent = "No courses yet..."
+        emptyMsgSidebar.classList.add('empty-sidebar');
+        ulContainer.appendChild(emptyMsgSidebar);
         
     } else {
         const fieldName = "id";

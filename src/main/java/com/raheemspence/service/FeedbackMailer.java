@@ -30,7 +30,7 @@ public class FeedbackMailer {
     private final String fromAddress;
 
     public FeedbackMailer(ObjectMapper mapper,
-                          @Value("${app.resend.api-key") String apiKey,
+                          @Value("${app.resend.api-key:}") String apiKey,
                           @Value("${app.feedback.to:}") String toAddress,
                           @Value("${app.feedback.from:onboarding@resend.dev}") String fromAddress) {
 
@@ -63,7 +63,7 @@ public class FeedbackMailer {
                 log.error("Email API returned {}: {}", response.statusCode(), response.body());
             }
         } catch (Exception e) {
-            log.error("Failed to send feedback emial", e);
+            log.error("Failed to send feedback email", e);
 
         }
     }

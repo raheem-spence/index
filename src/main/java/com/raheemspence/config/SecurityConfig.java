@@ -205,13 +205,15 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
-        // ✅ Allow both origins
-        config.setAllowedOrigins(List.of(
-                "http://127.0.0.1:5500",
-                "http://localhost:5500"       // ← add this line
+        // Allow my local machine AND any Railway deployment domain
+        config.setAllowedOriginPatterns(List.of(
+                "http://127.0.0.1:*",
+                "http://localhost:*",
+                "https://*.up.railway.app",
+                "https://*.railway.app"
         ));
 
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
 
@@ -220,6 +222,7 @@ public class SecurityConfig {
 
         return source;
     }
+
 
     @Bean
     public HttpSessionSecurityContextRepository securityContextRepository() {

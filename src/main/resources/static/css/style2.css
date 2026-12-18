@@ -4956,3 +4956,681 @@ dialog.modal-dialog:focus-visible {
   .close-banner-btn:hover {
     background-color: rgba(34, 96, 94, 0.08);
   }
+
+/* =====================
+   Mobile (max-width: 768px)
+   Everything in here only applies on phone-sized screens.
+   The desktop layout above is unchanged.
+   Selectors ending in :not(.dashboard-slice *) skip the landing page's dashboard preview,
+   which is a scaled-down picture of the desktop app and must keep its desktop styles.
+===================== */
+
+/* Full-screen backdrop behind the open mobile menu (created by script.js) */
+.sidebar-backdrop {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    /* ---------- Page shell ---------- */
+
+    /* Safety net: never let the page scroll sideways. `clip` doesn't break position: sticky the way `hidden` does. */
+    html, body {
+        overflow-x: clip;
+    }
+
+    /* The sidebar no longer takes up space; main content gets the full width */
+    main,
+    .sidebar-collapsed main {
+        margin-left: 0;
+    }
+
+    #dashboard-container:not(.dashboard-slice *), #notes-container, #courses-container,
+    #create-note-container, #note-detail-container, #course-detail-container, #saved-notes-container,
+    #public-note-container, #saved-notes-empty-state, #settings-container,
+    .empty-state-div {
+        padding: 16px 16px 40px;
+        max-width: none;
+    }
+
+    #note-detail-container {
+        min-height: 0;
+    }
+
+    img, video {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Wide content scrolls inside its own box, not the page */
+    pre, table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    dialog {
+        max-width: calc(100vw - 32px);
+    }
+
+    /* ---------- Sidebar becomes a slide-in menu ---------- */
+
+    aside#sidebar {
+        top: 0;
+        height: 100dvh;
+        width: min(280px, 85vw);
+        z-index: 70;
+        transform: translateX(-100%);
+        box-shadow: none;
+    }
+
+    .sidebar-mobile-open aside#sidebar {
+        transform: translateX(0);
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 65;
+        background-color: rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .sidebar-mobile-open .sidebar-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Menu button: always visible on mobile, sticks to the top while scrolling */
+    .sidebar-reopen-btn,
+    .sidebar-collapsed .sidebar-reopen-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: sticky;
+        top: 8px;
+        left: auto;
+        margin: 8px 0 0 12px;
+        width: 44px;
+        height: 44px;
+        z-index: 55;
+        cursor: pointer;
+        background-color: var(--background);
+        border: 1px solid var(--border);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .sidebar-reopen-btn .reopen-logo,
+    .sidebar-reopen-btn:hover .reopen-logo {
+        display: none;
+    }
+
+    .sidebar-reopen-btn .reopen-icon,
+    .sidebar-reopen-btn:hover .reopen-icon {
+        display: flex;
+        color: var(--text-primary);
+    }
+
+    .sidebar-close-btn:not(.dashboard-slice *) {
+        width: 44px;
+        height: 44px;
+    }
+
+    .nav-link:not(.dashboard-slice *),
+    .chevron-btn:not(.dashboard-slice *),
+    .course-li a,
+    .user-menu-btn,
+    .popover-item {
+        min-height: 44px;
+    }
+
+    .chevron-btn:not(.dashboard-slice *) {
+        min-width: 44px;
+    }
+
+    /* ---------- Demo banner ---------- */
+
+    /* Scrolls away with the page instead of covering the top of every screen */
+    .demo-banner {
+        position: relative;
+        height: auto;
+        justify-content: flex-start;
+        padding: 10px 52px 10px 12px;
+    }
+
+    .demo-banner span {
+        font-size: 13px;
+        line-height: 18px;
+    }
+
+    .close-banner-btn {
+        width: 44px;
+        height: 44px;
+        right: 4px;
+    }
+
+    /* ---------- Shared buttons, links and inputs ---------- */
+
+    .join-btn:not(.dashboard-slice *), .create-cls-btn:not(.dashboard-slice *), .create-note-btn,
+    .error-redirect-a-tag, .retry-btn,
+    .modal-btn, .create-course-cancel-btn, .create-course-create-btn,
+    .cancel-leave-btn, .confirm-leave-btn,
+    .save-changes-btn, .cancel-changes-btn,
+    .action-btns, .share-note-btn, .yes-delete-btn, .no-delete-btn,
+    .copy-share-link, .access-btn, .option,
+    #course-members-option-btn, #public-option-btn {
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    .back-link,
+    .all-courses-btn:not(.dashboard-slice *),
+    .members-dialog-btn,
+    .course-detail-join-code-btn,
+    .filter-trigger {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .save-note-btn:not(.dashboard-slice *),
+    .more-actions-btn,
+    .attachment-delete-btn,
+    .remove-file-btn {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    /* 16px stops iOS Safari from zooming in when an input is focused */
+    #notes-search, #course-search,
+    .search-bar-container input,
+    .modal-textarea, .join-course-input, .create-course-input,
+    .edit-textarea, .note-body-textarea,
+    .profile-form input,
+    .settings-container input {
+        font-size: 16px;
+    }
+
+    .search-bar-container {
+        min-height: 44px;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .search-bar-container input {
+        min-height: 42px;
+    }
+
+    .join-course-input,
+    .create-course-input {
+        height: 44px;
+    }
+
+    .courses-header:not(.dashboard-slice *) {
+        align-items: center;
+    }
+
+    .helpful-btn,
+    .segmented-btn,
+    .demo-join-code-btn {
+        min-height: 44px;
+    }
+
+    .home-link,
+    .login-link,
+    .join-page-header > a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .note-title-input {
+        min-height: 44px;
+    }
+
+    /* Button rows wrap and share the width */
+    .btn-container:not(.dashboard-slice *),
+    .empty-state-btns {
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .btn-container > *:not(.dashboard-slice *),
+    .empty-state-btns > * {
+        flex: 1 1 auto;
+    }
+
+    /* ---------- All Notes / All Courses headers ---------- */
+
+    /* Title and count on one row; buttons keep their natural size, beside the title if they fit, otherwise just below */
+    .all-notes-heading,
+    .all-courses-heading {
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .all-notes-heading .dashboard-title-container,
+    .all-courses-heading .dashboard-title-container {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .all-notes-heading .dashboard-title,
+    .all-courses-heading .dashboard-title {
+        white-space: nowrap;
+    }
+
+    .all-notes-heading .btn-container,
+    .all-courses-heading .btn-container {
+        width: auto;
+        flex: 0 0 auto;
+    }
+
+    .all-notes-heading .btn-container > *,
+    .all-courses-heading .btn-container > * {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    /* ---------- All Notes course filter ---------- */
+
+    /* The menu opens under the button, lined up with its right edge. The button always sits at the right end of
+       its row (even when a long name wraps it onto its own line), and the menu is at most 75% of the screen
+       wide, so it can't spill off either edge. */
+    .notes-toolbar {
+        gap: 8px;
+    }
+
+    .notes-toolbar .course-filter {
+        flex: 0 1 auto;
+        margin-left: auto;
+    }
+
+    .notes-toolbar .filter-menu {
+        left: auto;
+        right: 0;
+        width: min(280px, 75vw);
+        max-width: 75vw;
+    }
+
+    /* Long course names truncate with "…" on the button too */
+    .filter-trigger {
+        min-width: 0;
+    }
+
+    .filter-trigger svg {
+        flex-shrink: 0;
+    }
+
+    .filter-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* ---------- Dashboard, courses, notes lists ---------- */
+
+    .dashboard-header:not(.dashboard-slice *) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .courses-grid:not(.dashboard-slice *) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .course-card:not(.dashboard-slice *) {
+        height: auto;
+        min-height: 104px;
+    }
+
+    .course-card-footer:not(.dashboard-slice *) {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .course-code:not(.dashboard-slice *) {
+        min-height: 44px;
+    }
+
+    /* Note rows: long titles and course names truncate instead of pushing the row wider */
+    .note-list-element:not(.dashboard-slice *) {
+        min-width: 0;
+    }
+
+    .note-a-tag:not(.dashboard-slice *) {
+        padding: 12px 4px 12px 12px;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .note-owner-cls-div:not(.dashboard-slice *) {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .note-owner-cls-div > *:not(.dashboard-slice *) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .note-course-div:not(.dashboard-slice *) {
+        flex-wrap: wrap;
+        min-width: 0;
+        row-gap: 4px;
+    }
+
+    .note-course-name:not(.dashboard-slice *) {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .notes-section-top {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* ---------- Course detail ---------- */
+
+    .course-detail-header {
+        gap: 12px;
+        margin-top: 8px;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+    }
+
+    .course-info-container {
+        flex: 1 1 auto;
+        min-width: 0;
+        align-items: flex-start;
+    }
+
+    .course-meta-container {
+        min-width: 0;
+    }
+
+    .course-detail-name {
+        font-size: 1.5rem;
+        overflow-wrap: anywhere;
+    }
+
+    .course-detail-meta-data {
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 0;
+    }
+
+    /* ---------- Create note ---------- */
+
+    .create-note-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .create-note-header .btn-container {
+        width: auto;
+        flex: 1 1 auto;
+        justify-content: flex-end;
+    }
+
+    .create-note-header .btn-container > * {
+        flex: 0 1 auto;
+    }
+
+    .create-note-heading {
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .course-filter {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .filter-trigger {
+        max-width: 100%;
+    }
+
+    .filter-option,
+    .filter-menu button {
+        min-height: 44px;
+    }
+
+    .filter-menu,
+    .filter-menu.create-note {
+        left: 0;
+        right: auto;
+        width: min(260px, calc(100vw - 32px));
+        max-width: calc(100vw - 32px);
+    }
+
+    .note-title-input {
+        font-size: 24px;
+    }
+
+    /* ---------- Note detail ---------- */
+
+    .note-detail-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .owner-actions,
+    #edit-actions {
+        flex-wrap: wrap;
+    }
+
+    .note-detail-title {
+        font-size: 1.5rem;
+        overflow-wrap: anywhere;
+    }
+
+    .note-meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* `span 2` in a one-column grid creates a phantom second column; span the real width instead */
+    .note-detail-course {
+        grid-column: 1 / -1;
+    }
+
+    .list-group {
+        min-width: 0;
+    }
+
+    .list-group dt {
+        flex-shrink: 0;
+    }
+
+    .list-item {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Long words and URLs in note text wrap instead of widening the page */
+    .note-body,
+    .edit-textarea {
+        overflow-wrap: anywhere;
+        width: 100%;
+    }
+
+    /* Share popover: anchor it to the full-width header row so it can't open off-screen */
+    .note-detail-header {
+        position: relative;
+    }
+
+    .share-wrapper {
+        position: static;
+    }
+
+    .share-popover {
+        left: 0;
+        right: 0;
+        width: auto;
+    }
+
+    /* Attachment cards: full width, long file names truncate */
+    .attachments-grid {
+        min-width: 0;
+    }
+
+    .attachment-link-container,
+    .staged-file-item {
+        justify-content: space-between;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .attachment-link-container > *,
+    .staged-file-item > * {
+        min-width: 0;
+    }
+
+    .attachment-link-name {
+        display: block;
+        max-width: 100%;
+    }
+
+    /* the name + size link fills the card so the whole row is easy to tap */
+    .attachment-link-container > a {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 44px;
+    }
+
+    .attachments-header {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    /* ---------- Settings ---------- */
+
+    .profile-form {
+        max-width: none;
+    }
+
+    .name-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-form input {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    /* ---------- Public note ---------- */
+
+    .public-note-header {
+        padding: 8px 16px;
+    }
+
+    .public-note-footer .join-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .sign-in-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 4px;
+    }
+
+    /* ---------- Landing page ---------- */
+
+    .bento-grid > * {
+        min-width: 0;
+    }
+
+    .tile {
+        padding: 20px;
+    }
+
+    /* Hero headline: always exactly 2 lines on phones.
+       Line 1 "Where your study group preps for", line 2 the rotating word.
+       Line 1 is the widest, so it sets the size: it is ~15.1x the font size wide, and the hero has 100vw - 40px of room. */
+    .hero h1 {
+        font-size: clamp(16px, calc(6.4vw - 2.6px), 40px);
+        line-height: 1.15;
+        white-space: nowrap;
+        /* reserve both lines so the page never jumps when the word changes */
+        min-height: 2.3em;
+    }
+
+    .hero h1 br {
+        display: none;
+    }
+
+    .hero-second-line {
+        display: inline;
+        white-space: nowrap;
+    }
+
+    .rotating-subject {
+        display: block;
+        height: 1.15em;
+    }
+
+    /* Dashboard preview: laid out at a fixed 1024px and scaled down to the screen width (scale set by index.js).
+       The negative bottom margin removes the empty space a transform would otherwise leave below it. */
+    .dashboard-slice {
+        width: 1024px;
+        max-width: none;
+        margin: 48px 16px 0;
+        transform-origin: top left;
+        transform: scale(var(--preview-scale, 0.335));
+        margin-bottom: calc(var(--preview-height, 560px) * (var(--preview-scale, 0.335) - 1));
+        /* it's a decorative picture at this size: its tiny buttons shouldn't be tappable */
+        pointer-events: none;
+    }
+
+    /* "Exam week, sorted" tile: the fake note's course, author and attachment icon stay on one line, as on desktop;
+       the names truncate if there isn't room */
+    .note-tile .note-course-div {
+        flex-wrap: nowrap;
+    }
+
+    .note-tile .note-course-name,
+    .note-tile .note-owner {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .note-tile .note-attachment-data {
+        flex-shrink: 0;
+    }
+
+    /* hero and CTA buttons keep their labels on one line and stack if they don't fit */
+    .landing-page-btns {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .get-started-btn,
+    .sample-btn {
+        flex: 1 1 auto;
+        white-space: nowrap;
+    }
+}

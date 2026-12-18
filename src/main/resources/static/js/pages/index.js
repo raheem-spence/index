@@ -14,6 +14,36 @@ function initializeIndexPage() {
     setupRotatingHeroText();
     setupCopyCodeButton();
     setupDemoWorkspaceButton();
+    setupDashboardPreviewScaling();
+}
+
+// On phones the dashboard preview is laid out at a fixed width and scaled down to fit the screen.
+// Must match the breakpoint, the 1024px width and the 16px side margins in style2.css.
+function setupDashboardPreviewScaling() {
+    const preview = document.querySelector('.dashboard-slice');
+    if (!preview) return;
+
+    const mobileQuery = window.matchMedia('(max-width: 768px)');
+    const PREVIEW_WIDTH = 1024;
+    const SIDE_MARGINS = 32;
+
+    function updateScale() {
+        if (!mobileQuery.matches) {
+            preview.style.removeProperty('--preview-scale');
+            preview.style.removeProperty('--preview-height');
+            return;
+        }
+        const available = document.documentElement.clientWidth - SIDE_MARGINS;
+        const scale = Math.min(1, available / PREVIEW_WIDTH);
+        preview.style.setProperty('--preview-scale', scale.toFixed(4));
+        // offsetHeight is the unscaled layout height, which the bottom margin needs
+        preview.style.setProperty('--preview-height', `${preview.offsetHeight}px`);
+    }
+
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    mobileQuery.addEventListener('change', updateScale);
+    document.fonts?.ready.then(updateScale);
 }
 
 function setupStickyHeader() {

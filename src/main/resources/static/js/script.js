@@ -267,8 +267,40 @@ function setUpSidebarToggle() {
         document.documentElement.classList.add('sidebar-collapsed');
     }
 
+    // on phones the sidebar is a slide-in menu; this must match the breakpoint in style2.css
+    const mobileQuery = window.matchMedia('(max-width: 768px)');
+    const root = document.documentElement;
+
+    // dimmed backdrop behind the open mobile menu; tapping it closes the menu
+    const backdrop = document.createElement('div');
+    backdrop.className = 'sidebar-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.append(backdrop);
+
+    if (reopenBtn) {
+        reopenBtn.setAttribute('aria-label', 'Open menu');
+        reopenBtn.setAttribute('aria-controls', 'sidebar');
+        reopenBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (closeBtn) {
+        closeBtn.setAttribute('aria-label', 'Close menu');
+    }
+
+    function setMobileMenuOpen(isOpen) {
+        root.classList.toggle('sidebar-mobile-open', isOpen);
+        document.body.classList.toggle('no-scroll', isOpen);
+        if (reopenBtn) {
+            reopenBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+    }
+
     function toggleSidebar() {
-        const isCollapsed = document.documentElement.classList.toggle('sidebar-collapsed');
+        if (mobileQuery.matches) {
+            // mobile: open/close the menu without touching the saved desktop preference
+            setMobileMenuOpen(!root.classList.contains('sidebar-mobile-open'));
+            return;
+        }
+        const isCollapsed = root.classList.toggle('sidebar-collapsed');
         localStorage.setItem('sidebar-collapsed', isCollapsed ? 'true' : 'false');
     }
 
@@ -279,6 +311,31 @@ function setUpSidebarToggle() {
     if (reopenBtn) {
         reopenBtn.addEventListener('click', toggleSidebar);
     }
+
+    backdrop.addEventListener('click', () => setMobileMenuOpen(false));
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && root.classList.contains('sidebar-mobile-open')) {
+            setMobileMenuOpen(false);
+        }
+    });
+
+    // close the menu after choosing a page link
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar) {
+        sidebar.addEventListener('click', (e) => {
+            if (mobileQuery.matches && e.target.closest('a[href]')) {
+                setMobileMenuOpen(false);
+            }
+        });
+    }
+
+    // rotating to a desktop-width screen should never leave the mobile menu open
+    mobileQuery.addEventListener('change', (e) => {
+        if (!e.matches) {
+            setMobileMenuOpen(false);
+        }
+    });
 }
 
 export function renderUserTile(user) {

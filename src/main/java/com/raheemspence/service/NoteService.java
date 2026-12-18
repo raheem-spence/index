@@ -35,6 +35,7 @@ public class NoteService {
     private final NoteAttachmentRepository noteAttachmentRepository;
     private final SavedNoteRepository savedNoteRepository;
     private final NoteReactionRepository noteReactionRepository;
+    private final PermissionRepository permissionRepository;
     private final PublicNoteMapper publicNoteMapper;
     private final NoteAttachmentService noteAttachmentService;
 
@@ -45,6 +46,7 @@ public class NoteService {
                        NoteAttachmentRepository noteAttachmentRepository,
                        SavedNoteRepository savedNoteRepository,
                        NoteReactionRepository noteReactionRepository,
+                       PermissionRepository permissionRepository,
                        PublicNoteMapper publicNoteMapper,
                        NoteAttachmentService noteAttachmentService) {
         this.noteRepository = noteRepository;
@@ -54,6 +56,7 @@ public class NoteService {
         this.noteAttachmentRepository = noteAttachmentRepository;
         this.savedNoteRepository = savedNoteRepository;
         this.noteReactionRepository = noteReactionRepository;
+        this.permissionRepository = permissionRepository;
         this.publicNoteMapper = publicNoteMapper;
         this.noteAttachmentService = noteAttachmentService;
     }
@@ -336,6 +339,7 @@ public class NoteService {
         // Delete child rows first so the foreign keys to notes are not violated
         savedNoteRepository.deleteByNoteId(noteId);
         noteReactionRepository.deleteByNoteId(noteId);
+        permissionRepository.deleteByNoteId(noteId);
         noteAttachmentRepository.deleteAll(attachments);
         noteRepository.delete(note);
         noteRepository.flush();

@@ -54,6 +54,9 @@ class NoteServiceTest {
     @Mock
     private NoteReactionRepository noteReactionRepository;
 
+    @Mock
+    private PermissionRepository permissionRepository;
+
     @InjectMocks
     private NoteService noteService;
 
@@ -222,7 +225,7 @@ class NoteServiceTest {
     }
 
 
-    // note with attachments, saves and reactions -- child rows deleted before the note, then S3 objects removed
+    // note with attachments, saves, reactions and permissions -- child rows deleted before the note, then S3 objects removed
     @Test
     void deleteNoteWithAttachmentsDeletesChildRowsThenNoteThenS3Objects() {
         // 1. Arrange
@@ -255,10 +258,11 @@ class NoteServiceTest {
         assertDoesNotThrow(() -> noteService.deleteNote(userId, noteId, courseId));
 
         // 3. Assert
-        InOrder inOrder = inOrder(savedNoteRepository, noteReactionRepository,
+        InOrder inOrder = inOrder(savedNoteRepository, noteReactionRepository, permissionRepository,
                 noteAttachmentRepository, noteRepository, noteAttachmentService);
         inOrder.verify(savedNoteRepository).deleteByNoteId(noteId);
         inOrder.verify(noteReactionRepository).deleteByNoteId(noteId);
+        inOrder.verify(permissionRepository).deleteByNoteId(noteId);
         inOrder.verify(noteAttachmentRepository).deleteAll(attachments);
         inOrder.verify(noteRepository).delete(note);
         inOrder.verify(noteRepository).flush();

@@ -4,10 +4,12 @@ import com.raheemspence.dto.request.NoteRequest;
 import com.raheemspence.dto.response.NoteResponse;
 import com.raheemspence.model.Course;
 import com.raheemspence.model.Note;
+import com.raheemspence.model.NoteAttachment;
 import com.raheemspence.model.User;
 import com.raheemspence.repository.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -42,6 +44,15 @@ class NoteServiceTest {
 
     @Mock
     private NoteAttachmentRepository noteAttachmentRepository;
+
+    @Mock
+    private NoteAttachmentService noteAttachmentService;
+
+    @Mock
+    private SavedNoteRepository savedNoteRepository;
+
+    @Mock
+    private NoteReactionRepository noteReactionRepository;
 
     @InjectMocks
     private NoteService noteService;
@@ -210,6 +221,50 @@ class NoteServiceTest {
         verify(noteRepository).delete(note);
     }
 
+
+    // note with attachments, saves and reactions -- child rows deleted before the note, then S3 objects removed
+    @Test
+    void deleteNoteWithAttachmentsDeletesChildRowsThenNoteThenS3Objects() {
+        // 1. Arrange
+        Long userId = 1L;
+        Long noteId = 1L;
+        Long courseId = 1L;
+
+        User user = new User();
+        user.setId(userId);
+
+        Course course = new Course();
+        course.setId(courseId);
+
+        Note note = new Note();
+        note.setId(noteId);
+        note.setCourse(course);
+        note.setOwner(user);
+
+        NoteAttachment first = NoteAttachment.builder().id(10L).note(note).s3Key("key-1").build();
+        NoteAttachment second = NoteAttachment.builder().id(11L).note(note).s3Key("key-2").build();
+        List<NoteAttachment> attachments = List.of(first, second);
+
+        when(courseMembershipRepository.existsByUserIdAndCourseId(userId, courseId)).thenReturn(true);
+        when(noteRepository.findById(noteId)).thenReturn(Optional.of(note));
+        when(noteAttachmentRepository.findByNoteId(noteId)).thenReturn(attachments);
+        // a failing S3 delete must not fail the request or stop the remaining deletes
+        doThrow(new RuntimeException("S3 unavailable")).when(noteAttachmentService).deleteS3Object("key-1");
+
+        // 2. Act
+        assertDoesNotThrow(() -> noteService.deleteNote(userId, noteId, courseId));
+
+        // 3. Assert
+        InOrder inOrder = inOrder(savedNoteRepository, noteReactionRepository,
+                noteAttachmentRepository, noteRepository, noteAttachmentService);
+        inOrder.verify(savedNoteRepository).deleteByNoteId(noteId);
+        inOrder.verify(noteReactionRepository).deleteByNoteId(noteId);
+        inOrder.verify(noteAttachmentRepository).deleteAll(attachments);
+        inOrder.verify(noteRepository).delete(note);
+        inOrder.verify(noteRepository).flush();
+        inOrder.verify(noteAttachmentService).deleteS3Object("key-1");
+        inOrder.verify(noteAttachmentService).deleteS3Object("key-2");
+    }
 
     // user not a course member -- 403 FORBIDDEN
     @Test

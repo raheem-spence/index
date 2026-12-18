@@ -142,13 +142,18 @@ public class NoteAttachmentService {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the note owner can delete attachments");
         }
 
-        DeleteObjectRequest deleteObjectRequest = DeleteObjectRequest.builder()
-                .bucket(bucketName)
-                .key(noteAttachment.getS3Key())
-                .build();
-        s3Client.deleteObject(deleteObjectRequest);
+        deleteS3Object(noteAttachment.getS3Key());
 
         noteAttachmentRepository.delete(noteAttachment);
+    }
+
+    // delete a single object from the S3 bucket; throws if the AWS call fails
+    public void deleteS3Object(String s3Key) {
+        DeleteObjectRequest deleteObjectRequest = DeleteObjectRequest.builder()
+                .bucket(bucketName)
+                .key(s3Key)
+                .build();
+        s3Client.deleteObject(deleteObjectRequest);
     }
 
     // helper to generate a temporary pre-signed GET URL valid for 15min

@@ -13,6 +13,9 @@ public interface SavedNoteRepository extends JpaRepository<SavedNote, SavedNoteI
     // check if user already saved note
     boolean existsByNoteIdAndUserId(Long noteId, Long userId);
 
+    // remove every user's save of a note (used when deleting the note)
+    void deleteByNoteId(Long noteId);
+
     // get all saved notes from newest to oldest for current user
     @Query("SELECT s FROM SavedNote s " +
             "JOIN FETCH s.note n " +

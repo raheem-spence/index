@@ -13,6 +13,9 @@ public interface NoteAttachmentRepository extends JpaRepository<NoteAttachment, 
     // find all files attached to a specific note, ordered oldest to newest
     List<NoteAttachment> findByNoteIdOrderByCreatedAtAsc(Long noteId);
 
+    // find all files attached to a specific note (used when deleting the note)
+    List<NoteAttachment> findByNoteId(Long noteId);
+
     // find an attachment by its s3 key (used for cleanup or duplicate checks)
     Optional<NoteAttachment> findByS3Key(String s3Key);
 

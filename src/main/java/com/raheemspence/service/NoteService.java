@@ -6,13 +6,18 @@ import com.raheemspence.dto.response.PublicNoteResponse;
 import com.raheemspence.mapper.PublicNoteMapper;
 import com.raheemspence.model.Course;
 import com.raheemspence.model.Note;
+import com.raheemspence.model.NoteAttachment;
 import com.raheemspence.model.User;
 import com.raheemspence.repository.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
@@ -21,25 +26,36 @@ import java.util.*;
 @Service
 public class NoteService {
 
+    private static final Logger log = LoggerFactory.getLogger(NoteService.class);
+
     private final NoteRepository noteRepository;
     private final UserRepository userRepository;
     private final CourseRepository courseRepository;
     private final CourseMembershipRepository courseMembershipRepository;
     private final NoteAttachmentRepository noteAttachmentRepository;
+    private final SavedNoteRepository savedNoteRepository;
+    private final NoteReactionRepository noteReactionRepository;
     private final PublicNoteMapper publicNoteMapper;
+    private final NoteAttachmentService noteAttachmentService;
 
     public NoteService(NoteRepository noteRepository,
                        UserRepository userRepository,
                        CourseRepository courseRepository,
                        CourseMembershipRepository courseMembershipRepository,
                        NoteAttachmentRepository noteAttachmentRepository,
-                       PublicNoteMapper publicNoteMapper) {
+                       SavedNoteRepository savedNoteRepository,
+                       NoteReactionRepository noteReactionRepository,
+                       PublicNoteMapper publicNoteMapper,
+                       NoteAttachmentService noteAttachmentService) {
         this.noteRepository = noteRepository;
         this.userRepository = userRepository;
         this.courseRepository = courseRepository;
         this.courseMembershipRepository = courseMembershipRepository;
         this.noteAttachmentRepository = noteAttachmentRepository;
+        this.savedNoteRepository = savedNoteRepository;
+        this.noteReactionRepository = noteReactionRepository;
         this.publicNoteMapper = publicNoteMapper;
+        this.noteAttachmentService = noteAttachmentService;
     }
 
     public List<NoteResponse> getAllNotes(Long userId) {
@@ -288,6 +304,7 @@ public class NoteService {
 
     }
 
+    @Transactional
     public void deleteNote(Long userId, Long noteId, Long courseId) {
         // Check if user is member of the course
         if (!courseMembershipRepository.existsByUserIdAndCourseId(userId, courseId)) {
@@ -308,7 +325,47 @@ public class NoteService {
                     "You are not allowed to delete this note"
             );
         }
+
+        // Collect the S3 keys before the attachment rows are gone
+        List<NoteAttachment> attachments = noteAttachmentRepository.findByNoteId(noteId);
+        List<String> s3Keys = new ArrayList<>();
+        for (NoteAttachment attachment : attachments) {
+            s3Keys.add(attachment.getS3Key());
+        }
+
+        // Delete child rows first so the foreign keys to notes are not violated
+        savedNoteRepository.deleteByNoteId(noteId);
+        noteReactionRepository.deleteByNoteId(noteId);
+        noteAttachmentRepository.deleteAll(attachments);
         noteRepository.delete(note);
+        noteRepository.flush();
+
+        // S3 objects are removed only once the database delete has committed, so a rollback
+        // never leaves rows pointing at files that no longer exist
+        if (s3Keys.isEmpty()) {
+            return;
+        }
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    deleteS3Objects(noteId, s3Keys);
+                }
+            });
+        } else {
+            deleteS3Objects(noteId, s3Keys);
+        }
+    }
+
+    // Best-effort S3 cleanup: a failure is logged, never surfaced to the caller
+    private void deleteS3Objects(Long noteId, List<String> s3Keys) {
+        for (String s3Key : s3Keys) {
+            try {
+                noteAttachmentService.deleteS3Object(s3Key);
+            } catch (Exception e) {
+                log.warn("Failed to delete S3 object {} for deleted note {}", s3Key, noteId, e);
+            }
+        }
     }
 
     public NoteResponse updateNote(Long userId, Long noteId, Long courseId, NoteRequest noteRequest) {

@@ -536,8 +536,13 @@ async function handleDeleteNote() {
     deleteText.textContent = 'Deleting...';
 
     try {
-        await deleteNote(currentNote.courseId, currentNote.id);
+        const res = await deleteNote(currentNote.courseId, currentNote.id);
 
+        if (!res.ok) {
+            throw new Error(`Http error! Status: ${res.status}`);
+        }
+
+        // success: go back to the notes list, which is refetched without this note
         sessionStorage.setItem('pendingToast', 'Note deleted');
         window.location.href = '/notes.html';
 

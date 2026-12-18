@@ -11,4 +11,7 @@ public interface NoteReactionRepository extends JpaRepository<NoteReaction, Note
 
     // count how many total reactions a note has
     long countByNoteId(Long noteId);
+
+    // remove every reaction on a note (used when deleting the note)
+    void deleteByNoteId(Long noteId);
 }

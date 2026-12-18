@@ -146,27 +146,12 @@ export async function updateNote(courseId, noteData, noteId) {
     }
 }
 
+// returns the raw Response so the caller can check res.ok; network failures throw
 export async function deleteNote(courseId, noteId) {
-    try {
-        const response = await fetch(`/api/notes/${courseId}/${noteId}`, {
-            method: 'DELETE',
-            credentials: 'include'
-        });
-
-        if (response.status === 403) {
-            return false;
-        }
-
-        if (!response.ok) {
-            throw new Error(`Http error! Status: ${response.status}`);
-        }
-
-        return true;
-
-    } catch (error) {
-        console.error('Error:', error);
-        return false;
-    }
+    return fetch(`/api/notes/${courseId}/${noteId}`, {
+        method: 'DELETE',
+        credentials: 'include'
+    });
 }
 
 export async function fetchNoteById(noteId) {

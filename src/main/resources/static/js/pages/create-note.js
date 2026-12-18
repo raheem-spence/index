@@ -322,7 +322,7 @@ function setUpFormSubmit() {
 
         try {
             if (stagedFiles.length > 0) {
-                submitBtn.textContent = 'Uploading attachments...';
+                submitBtn.textContent = stagedFiles.length === 1 ? 'Uploading attachment...' : 'Uploading attachments...';
                 for (const file of stagedFiles) {
                     const newAttachment = await uploadAttachment(newNote.id, file);
             

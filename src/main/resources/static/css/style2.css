@@ -4993,18 +4993,19 @@ dialog.modal-dialog:focus-visible {
         max-width: none;
     }
 
+    /* Note detail fills the screen below the 52px menu button row (8px margin + 44px button).
+       The note body grows to take any extra height, which pushes the attachments and footer
+       to the bottom of the screen; its 24px bottom margin is the minimum gap for long notes. */
     #note-detail-container {
-        min-height: 0;
+        min-height: calc(100dvh - 52px);
     }
 
-    /* Note detail ends where its content ends instead of filling an extra screen height */
     main:has(#note-detail-container) {
         min-height: 0;
     }
 
-    /* Space between the note body and its attachments (20px body margin + 12px = 32px, like the footer) */
-    .note-attachments {
-        margin-top: 12px;
+    .note-body {
+        margin-bottom: 24px;
     }
 
     img, video {

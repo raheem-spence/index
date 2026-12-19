@@ -5437,6 +5437,13 @@ dialog.modal-dialog:focus-visible {
         flex-wrap: wrap;
     }
 
+    /* Inline delete confirm: keep the 44px height but make Yes/No wider than they are tall */
+    .yes-delete-btn,
+    .no-delete-btn {
+        padding: 0 16px;
+        min-width: 56px;
+    }
+
     .note-detail-title {
         font-size: 1.5rem;
         overflow-wrap: anywhere;

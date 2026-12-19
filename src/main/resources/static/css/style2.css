@@ -5120,7 +5120,7 @@ dialog.modal-dialog:focus-visible {
     .modal-btn, .create-course-cancel-btn, .create-course-create-btn,
     .cancel-leave-btn, .confirm-leave-btn,
     .save-changes-btn, .cancel-changes-btn,
-    .action-btns, .share-note-btn, .yes-delete-btn, .no-delete-btn,
+    .action-btns, .share-note-btn, .no-delete-btn,
     .copy-share-link, .access-btn, .option,
     #course-members-option-btn, #public-option-btn {
         min-height: 44px;
@@ -5435,13 +5435,6 @@ dialog.modal-dialog:focus-visible {
     .owner-actions,
     #edit-actions {
         flex-wrap: wrap;
-    }
-
-    /* Inline delete confirm: keep the 44px height but make Yes/No wider than they are tall */
-    .yes-delete-btn,
-    .no-delete-btn {
-        padding: 0 16px;
-        min-width: 56px;
     }
 
     .note-detail-title {

@@ -4997,6 +4997,16 @@ dialog.modal-dialog:focus-visible {
         min-height: 0;
     }
 
+    /* Note detail ends where its content ends instead of filling an extra screen height */
+    main:has(#note-detail-container) {
+        min-height: 0;
+    }
+
+    /* Space between the note body and its attachments (20px body margin + 12px = 32px, like the footer) */
+    .note-attachments {
+        margin-top: 12px;
+    }
+
     img, video {
         max-width: 100%;
         height: auto;
